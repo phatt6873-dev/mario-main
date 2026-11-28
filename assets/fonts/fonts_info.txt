@@ -1,0 +1,4 @@
+Fonts used:
+- 'Press Start 2P' (Retro arcade pixel headings, HUD counters, buttons)
+- 'Silkscreen' (Crisp pixel UI body text and modals)
+- Fallback: ui-monospace, monospace

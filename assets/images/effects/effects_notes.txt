@@ -1,0 +1,8 @@
+Particle & Visual Effects Notes (implemented in js/item.js ParticlePool):
+- Jump & Landing dust puffs
+- Skid turnaround dust
+- Brick shatter 4-shard gravity burst
+- Coin pickup gold sparkles
+- Fireball ember burst
+- Starman rainbow trail
+- Boss hit shockwave & Victory fireworks

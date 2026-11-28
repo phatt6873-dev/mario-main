@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Super Pip: Pixel Kingdom — 2D Platformer</title>
+    <meta name="description" content="A complete 2D retro pixel-art side-scrolling platformer built with HTML5, CSS3, ES6+ JavaScript, Canvas 2D API, and Web Audio API." />
+    <meta property="og:title" content="Super Pip: Pixel Kingdom" />
+    <meta property="og:description" content="Classic 2D side-scrolling pixel platformer with 5 worlds, power-ups, bosses, and chiptune audio." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/menu.css" />
+    <link rel="stylesheet" href="./css/game.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body data-state="title" data-world="1" data-score="0" data-coins="0" data-lives="3">
+    <main id="app-shell" class="app-shell">
+      <!-- Live 2D Game Canvas -->
+      <div id="canvas-stage" class="canvas-stage">
+        <canvas
+          id="game-canvas"
+          data-testid="game-canvas"
+          width="960"
+          height="540"
+          aria-label="Super Pip Pixel Kingdom game canvas"
+        ></canvas>
+      </div>
+
+      <!-- Screen Transition Curtain -->
+      <div id="transition-curtain" class="transition-curtain" aria-hidden="true"></div>
+
+      <!-- In-Game HUD (Visible while playing / paused) -->
+      <header id="game-hud" class="game-hud hidden" aria-label="Game status">
+        <div class="hud-cluster hud-left">
+          <div class="hud-stat">
+            <span class="hud-label">SCORE</span>
+            <span id="hud-score" class="hud-value tabular-nums">000000</span>
+          </div>
+          <div class="hud-stat hud-coins-stat">
+            <span class="hud-label">COINS</span>
+            <span class="hud-coin-row">
+              <svg class="hud-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="4" y="1" width="8" height="14" fill="#1b1106" />
+                <rect x="3" y="2" width="10" height="12" fill="#1b1106" />
+                <rect x="5" y="2" width="6" height="12" fill="#ffd43b" />
+                <rect x="4" y="3" width="8" height="10" fill="#fcc419" />
+                <rect x="6" y="4" width="2" height="8" fill="#fff3bf" />
+                <rect x="9" y="4" width="2" height="8" fill="#e67700" />
+              </svg>
+              <span class="hud-value tabular-nums">x<span id="hud-coins">00</span></span>
+            </span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">LIVES</span>
+            <div id="hud-lives-icons" class="hud-hearts" aria-label="Lives remaining"></div>
+          </div>
+        </div>
+
+        <div class="hud-cluster hud-center">
+          <div class="hud-stat hud-center-stat">
+            <span class="hud-label">WORLD</span>
+            <span id="hud-world" class="hud-value tabular-nums">1-1</span>
+          </div>
+          <div class="hud-stat hud-center-stat">
+            <span class="hud-label">TIME</span>
+            <span id="hud-time" class="hud-value tabular-nums">300</span>
+          </div>
+        </div>
+
+        <div class="hud-cluster hud-right">
+          <div id="hud-buff-badge" class="hud-buff hidden" aria-live="polite">
+            <span id="hud-buff-text">SPEED</span>
+            <span id="hud-buff-timer" class="tabular-nums">8s</span>
+          </div>
+          <div id="hud-power-badge" class="hud-power" title="Current power form">
+            <span id="hud-power-text">SMALL</span>
+          </div>
+          <button
+            id="btn-hud-mute"
+            type="button"
+            class="hud-icon-btn"
+            tabindex="-1"
+            aria-label="Toggle sound [M]"
+            title="Toggle Sound (M)"
+          >
+            <svg id="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+            </svg>
+            <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
+            </svg>
+          </button>
+          <button
+            id="btn-hud-pause"
+            type="button"
+            class="hud-icon-btn"
+            tabindex="-1"
+            aria-label="Pause game [Esc]"
+            title="Pause (Esc)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Boss HP Bar (shown during boss battles) -->
+      <div id="boss-hud" class="boss-hud hidden" aria-live="polite">
+        <div class="boss-hud-inner">
+          <span id="boss-name" class="boss-name">MAGMA WARDEN</span>
+          <div class="boss-bar-track">
+            <div id="boss-bar-ghost" class="boss-bar-ghost"></div>
+            <div id="boss-bar-fill" class="boss-bar-fill"></div>
+          </div>
+          <span id="boss-hp-text" class="boss-hp-text tabular-nums">6/6</span>
+        </div>
+      </div>
+
+      <!-- Main Menu Overlay -->
+      <section id="screen-menu" class="overlay-screen screen-menu" aria-label="Main menu">
+        <div class="menu-stage">
+          <div class="menu-brand">
+            <p class="menu-kicker">A NEW PIXEL ADVENTURE</p>
+            <div class="title-lockup" aria-label="Super Pip Pixel Kingdom">
+              <svg class="title-emblem" viewBox="0 0 640 164" role="img" aria-label="Super Pip Pixel Kingdom Logo">
+                <rect x="26" y="18" width="596" height="128" rx="8" fill="#1b1106" />
+                <rect x="20" y="10" width="596" height="128" rx="8" fill="#d9480f" stroke="#1b1106" stroke-width="6" />
+                <rect x="30" y="20" width="576" height="108" rx="4" fill="#f76707" stroke="#ffd43b" stroke-width="4" />
+                <rect x="40" y="30" width="10" height="10" fill="#ffd43b" stroke="#1b1106" stroke-width="2" />
+                <rect x="586" y="30" width="10" height="10" fill="#ffd43b" stroke="#1b1106" stroke-width="2" />
+                <rect x="40" y="108" width="10" height="10" fill="#ffd43b" stroke="#1b1106" stroke-width="2" />
+                <rect x="586" y="108" width="10" height="10" fill="#ffd43b" stroke="#1b1106" stroke-width="2" />
+                <g transform="translate(0 7)">
+                  <text x="318" y="66" text-anchor="middle" class="svg-title-main" fill="#1b1106" dx="4" dy="4">SUPER PIP</text>
+                  <text x="318" y="66" text-anchor="middle" class="svg-title-main" fill="#fff9db" stroke="#1b1106" stroke-width="5" paint-order="stroke">SUPER PIP</text>
+                  <text x="318" y="106" text-anchor="middle" class="svg-title-sub" fill="#1b1106" dx="3" dy="3">PIXEL KINGDOM</text>
+                  <text x="318" y="106" text-anchor="middle" class="svg-title-sub" fill="#ffd43b" stroke="#1b1106" stroke-width="4" paint-order="stroke">PIXEL KINGDOM</text>
+                </g>
+              </svg>
+            </div>
+            <p class="menu-tagline">Run, jump and conquer five colorful worlds.</p>
+            <div class="menu-feature-strip" aria-label="Game features">
+              <span>5 WORLDS</span><i></i><span>POWER-UPS</span><i></i><span>BOSSES</span>
+            </div>
+            <p class="menu-stats-line tabular-nums">
+              BEST <span id="menu-best-score">000000</span>
+              <span class="menu-stat-divider">/</span>
+              COINS <span id="menu-total-coins">0</span>
+              <span class="menu-stat-divider">/</span>
+              WORLDS <span id="menu-worlds-unlocked">1/5</span>
+            </p>
+          </div>
+
+          <nav class="menu-buttons" aria-label="Primary actions">
+            <button id="btn-play" type="button" class="pixel-btn pixel-btn-primary" data-start="true">
+              <span class="menu-play-icon" aria-hidden="true">▶</span> START GAME
+            </button>
+            <button id="btn-levels" type="button" class="pixel-btn pixel-btn-secondary">
+              LEVEL SELECT
+            </button>
+            <button id="btn-howto" type="button" class="pixel-btn pixel-btn-secondary">
+              HOW TO PLAY
+            </button>
+            <button id="btn-settings" type="button" class="pixel-btn pixel-btn-secondary">
+              SETTINGS
+            </button>
+            <button id="btn-about" type="button" class="pixel-btn pixel-btn-secondary">
+              ABOUT
+            </button>
+          </nav>
+        </div>
+
+        <p class="menu-control-hint">
+          <span>MOVE <kbd>A</kbd><kbd>D</kbd></span>
+          <span>JUMP <kbd>SPACE</kbd></span>
+          <span>RUN <kbd>SHIFT</kbd></span>
+          <span>FIRE <kbd>X</kbd></span>
+        </p>
+      </section>
+
+      <!-- Level Select Modal -->
+      <section id="modal-levels" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="levels-title">
+        <div class="pixel-panel pixel-panel-wide">
+          <div class="panel-header">
+            <h2 id="levels-title" class="panel-title">LEVEL SELECT</h2>
+            <button type="button" class="pixel-close-btn" data-close-modal="modal-levels" aria-label="Close level select">X</button>
+          </div>
+          <div id="level-grid" class="level-grid"></div>
+        </div>
+      </section>
+
+      <!-- How To Play Modal -->
+      <section id="modal-howto" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+        <div class="pixel-panel pixel-panel-wide">
+          <div class="panel-header">
+            <h2 id="howto-title" class="panel-title">HOW TO PLAY</h2>
+            <button type="button" class="pixel-close-btn" data-close-modal="modal-howto" aria-label="Close how to play">X</button>
+          </div>
+          <div class="howto-columns">
+            <div class="howto-block">
+              <h3 class="howto-subtitle">CONTROLS</h3>
+              <ul class="howto-list">
+                <li><strong>Move:</strong> A / D or Left / Right Arrow</li>
+                <li><strong>Jump:</strong> Space, W, or Up Arrow (hold for higher jump)</li>
+                <li><strong>Run Fast:</strong> Hold Shift while moving</li>
+                <li><strong>Shoot Fireball:</strong> X (when Fire Flower active)</li>
+                <li><strong>Pause / Restart:</strong> Esc to Pause · R to Retry</li>
+              </ul>
+            </div>
+            <div class="howto-block">
+              <h3 class="howto-subtitle">POWER-UPS &amp; ENEMIES</h3>
+              <ul class="howto-list">
+                <li><strong>Super Mushroom:</strong> Grow bigger and survive 1 extra hit</li>
+                <li><strong>Speed Mushroom:</strong> Boost movement speed for 8 seconds</li>
+                <li><strong>Fire Flower:</strong> Press X to launch bouncing fireballs</li>
+                <li><strong>Starman:</strong> Rainbow invincibility — smash all enemies</li>
+                <li><strong>Combat:</strong> Jump on enemy heads to stomp; dodge Boss attacks</li>
+              </ul>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="pixel-btn pixel-btn-primary" data-close-modal="modal-howto">GOT IT</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Modal -->
+      <section id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="pixel-panel">
+          <div class="panel-header">
+            <h2 id="settings-title" class="panel-title">SETTINGS</h2>
+            <button type="button" class="pixel-close-btn" data-close-modal="modal-settings" aria-label="Close settings">X</button>
+          </div>
+          <div class="settings-list">
+            <div class="setting-row">
+              <label for="setting-music-toggle" class="setting-label">MUSIC</label>
+              <button id="setting-music-toggle" type="button" class="pixel-toggle" aria-pressed="true">ON</button>
+            </div>
+            <div class="setting-row">
+              <label for="setting-music-vol" class="setting-label">MUSIC VOLUME</label>
+              <input id="setting-music-vol" type="range" min="0" max="100" value="65" class="pixel-range" />
+            </div>
+            <div class="setting-row">
+              <label for="setting-sfx-toggle" class="setting-label">SOUND EFFECTS</label>
+              <button id="setting-sfx-toggle" type="button" class="pixel-toggle" aria-pressed="true">ON</button>
+            </div>
+            <div class="setting-row">
+              <label for="setting-sfx-vol" class="setting-label">SFX VOLUME</label>
+              <input id="setting-sfx-vol" type="range" min="0" max="100" value="80" class="pixel-range" />
+            </div>
+            <div class="setting-row">
+              <label for="setting-touch-mode" class="setting-label">TOUCH PAD</label>
+              <select id="setting-touch-mode" class="pixel-select">
+                <option value="auto">AUTO</option>
+                <option value="on">ALWAYS ON</option>
+                <option value="off">OFF</option>
+              </select>
+            </div>
+            <div class="setting-row setting-row-danger">
+              <span class="setting-label">SAVE DATA</span>
+              <button id="btn-reset-save" type="button" class="pixel-btn pixel-btn-danger">RESET PROGRESS</button>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="pixel-btn pixel-btn-primary" data-close-modal="modal-settings">DONE</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Modal -->
+      <section id="modal-about" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="about-title">
+        <div class="pixel-panel">
+          <div class="panel-header">
+            <h2 id="about-title" class="panel-title">ABOUT GAME</h2>
+            <button type="button" class="pixel-close-btn" data-close-modal="modal-about" aria-label="Close about">X</button>
+          </div>
+          <div class="about-copy">
+            <p>
+              <strong>Super Pip: Pixel Kingdom</strong> is a classic 2D side-scrolling platformer crafted with pure HTML5, CSS3, ES6+ JavaScript, Canvas 2D API, and synthesized Web Audio chiptunes.
+            </p>
+            <p>
+              Journey across 5 themed worlds — Green Hills, Mushroom Forest, Underground Cave, Lava Castle, and Final Castle — collecting coins, discovering power-ups, and defeating bosses.
+            </p>
+          </div>
+          <div class="panel-actions panel-actions-split">
+            <a href="./mario-web-game.zip" download="mario-web-game.zip" class="pixel-btn pixel-btn-accent">DOWNLOAD ZIP</a>
+            <button type="button" class="pixel-btn pixel-btn-primary" data-close-modal="modal-about">CLOSE</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pause Modal -->
+      <section id="modal-pause" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="pixel-panel pixel-panel-compact">
+          <h2 id="pause-title" class="panel-title panel-title-center">PAUSED</h2>
+          <p id="pause-world-info" class="panel-subtitle tabular-nums">WORLD 1-1 · GREEN HILLS</p>
+          <div class="modal-stack">
+            <button id="btn-resume" type="button" class="pixel-btn pixel-btn-primary">RESUME</button>
+            <button id="btn-pause-restart" type="button" class="pixel-btn pixel-btn-secondary">RESTART LEVEL</button>
+            <button id="btn-pause-settings" type="button" class="pixel-btn pixel-btn-secondary">SETTINGS</button>
+            <button id="btn-pause-menu" type="button" class="pixel-btn pixel-btn-danger">MAIN MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Victory Modal -->
+      <section id="modal-victory" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+        <div class="pixel-panel pixel-panel-compact panel-victory">
+          <h2 id="victory-title" class="victory-banner">YOU WIN!</h2>
+          <p id="victory-world-name" class="panel-subtitle">WORLD 1 CLEAR</p>
+          <div class="result-grid tabular-nums">
+            <div class="result-cell">
+              <span class="result-label">SCORE</span>
+              <span id="win-score" class="result-val">000000</span>
+            </div>
+            <div class="result-cell">
+              <span class="result-label">COINS</span>
+              <span id="win-coins" class="result-val">00</span>
+            </div>
+            <div class="result-cell">
+              <span class="result-label">CLEAR TIME</span>
+              <span id="win-time" class="result-val">000s</span>
+            </div>
+            <div class="result-cell">
+              <span class="result-label">BEST SCORE</span>
+              <span id="win-best" class="result-val">000000</span>
+            </div>
+          </div>
+          <div class="modal-stack">
+            <button id="btn-next-level" type="button" class="pixel-btn pixel-btn-primary" data-start="true">NEXT LEVEL</button>
+            <button id="btn-win-menu" type="button" class="pixel-btn pixel-btn-secondary">MAIN MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Modal -->
+      <section id="modal-gameover" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+        <div class="pixel-panel pixel-panel-compact panel-gameover">
+          <div id="gameover-hearts" class="gameover-hearts" aria-hidden="true"></div>
+          <h2 id="gameover-title" class="gameover-banner">GAME OVER</h2>
+          <p class="gameover-prompt">TRY AGAIN?</p>
+          <div class="result-grid result-grid-two tabular-nums">
+            <div class="result-cell">
+              <span class="result-label">SCORE</span>
+              <span id="lose-score" class="result-val">000000</span>
+            </div>
+            <div class="result-cell">
+              <span class="result-label">WORLD</span>
+              <span id="lose-world" class="result-val">1-1</span>
+            </div>
+          </div>
+          <div class="modal-stack">
+            <button id="btn-try-again" type="button" class="pixel-btn pixel-btn-primary" data-start="true">TRY AGAIN</button>
+            <button id="btn-lose-menu" type="button" class="pixel-btn pixel-btn-secondary">MAIN MENU</button>
+          </div>
+          <p class="gameover-key-hint">Press R to retry immediately</p>
+        </div>
+      </section>
+
+      <!-- Mobile / Tablet Touch Controls -->
+      <div id="touch-controls" class="touch-controls hidden" aria-label="Touch game controls">
+        <div class="touch-dpad">
+          <button id="touch-left" type="button" class="touch-btn touch-dir" aria-label="Move Left">◀</button>
+          <button id="touch-right" type="button" class="touch-btn touch-dir" aria-label="Move Right">▶</button>
+        </div>
+        <div class="touch-actions">
+          <button id="touch-fire" type="button" class="touch-btn touch-action-sm" aria-label="Shoot Fireball">FIRE</button>
+          <button id="touch-run" type="button" class="touch-btn touch-action-sm" aria-label="Run Fast">RUN</button>
+          <button id="touch-jump" type="button" class="touch-btn touch-jump" aria-label="Jump">JUMP</button>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

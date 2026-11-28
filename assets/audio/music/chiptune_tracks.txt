@@ -1,0 +1,5 @@
+Synthesized Chiptune Music Tracks (implemented in js/audio.js):
+- menu: Upbeat 8-bit square + triangle adventure loop (185ms step)
+- overworld: Cheerful platformer theme for Worlds 1 & 2 (155ms step)
+- cave: Mysterious cavern bass & arpeggio for World 3 (170ms step)
+- castle: Driving minor fortress theme for Worlds 4 & 5 (140ms step)

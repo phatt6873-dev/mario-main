@@ -1,0 +1,305 @@
+/* In-Game Retro HUD, Boss Bar, Victory, Game Over & Touch Controls */
+
+.game-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(16, 10, 6, 0.55) 0%, rgba(16, 10, 6, 0) 100%);
+}
+
+.hud-cluster {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.hud-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hud-center-stat {
+  align-items: center;
+}
+
+.hud-label {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--ink-dark), -1px -1px 0 var(--ink-dark);
+}
+
+.hud-value {
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 var(--ink-dark), -1px -1px 0 var(--ink-dark), 1px -1px 0 var(--ink-dark), -1px 1px 0 var(--ink-dark);
+}
+
+.hud-coin-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-icon {
+  width: 18px;
+  height: 18px;
+  image-rendering: pixelated;
+}
+
+.hud-hearts {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 20px;
+}
+
+.hud-heart-svg {
+  width: 20px;
+  height: 20px;
+}
+
+.hud-power {
+  padding: 5px 10px;
+  background: rgba(27, 17, 6, 0.8);
+  border: 2px solid var(--gold);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--cream);
+  white-space: nowrap;
+}
+
+.hud-buff {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: rgba(12, 60, 74, 0.88);
+  border: 2px solid #3bc9db;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: #e3fafc;
+  white-space: nowrap;
+}
+
+.hud-icon-btn {
+  pointer-events: auto;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(27, 17, 6, 0.82);
+  color: var(--cream);
+  border: 3px solid var(--ink-dark);
+  box-shadow: 0 3px 0 var(--ink-dark);
+  cursor: pointer;
+}
+
+.hud-icon-btn:hover {
+  background: var(--orange);
+}
+
+.hud-icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Boss Health Bar */
+.boss-hud {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  width: min(440px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.boss-hud-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: rgba(27, 17, 6, 0.9);
+  border: 3px solid var(--red);
+  box-shadow: 0 4px 0 var(--ink-dark);
+}
+
+.boss-name {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: #ffa8a8;
+  white-space: nowrap;
+}
+
+.boss-bar-track {
+  position: relative;
+  flex: 1;
+  height: 14px;
+  background: #1b1106;
+  border: 2px solid var(--cream);
+  overflow: hidden;
+}
+
+.boss-bar-ghost {
+  position: absolute;
+  inset: 0;
+  background: #ffd43b;
+  transform-origin: left center;
+  transition: transform 320ms ease-out;
+}
+
+.boss-bar-fill {
+  position: absolute;
+  inset: 0;
+  background: #e03131;
+  transform-origin: left center;
+  transition: transform 90ms ease-out;
+}
+
+.boss-hp-text {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--cream);
+  white-space: nowrap;
+}
+
+/* Victory & Game Over */
+.victory-banner {
+  font-family: var(--font-pixel);
+  font-size: 28px;
+  color: var(--gold);
+  text-shadow: 4px 4px 0 var(--ink-dark);
+  margin-bottom: 6px;
+}
+
+.gameover-hearts {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.gameover-banner {
+  font-family: var(--font-pixel);
+  font-size: 28px;
+  color: #ff6b35;
+  text-shadow: 4px 4px 0 var(--ink-dark);
+  margin-bottom: 8px;
+}
+
+.gameover-prompt {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: var(--cream);
+  margin-bottom: 14px;
+}
+
+.gameover-key-hint {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--muted-text);
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 14px 0 8px;
+}
+
+.result-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: var(--panel-surface);
+  border: 3px solid var(--ink-dark);
+}
+
+.result-label {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--gold);
+}
+
+.result-val {
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  color: var(--cream);
+}
+
+/* Touch Controls */
+.touch-controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
+  pointer-events: none;
+  touch-action: none;
+}
+
+.touch-dpad,
+.touch-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.touch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pixel);
+  color: var(--cream);
+  background: rgba(35, 25, 20, 0.78);
+  border: 3px solid var(--cream);
+  box-shadow: 0 4px 0 var(--ink-dark);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.touch-btn.pressed {
+  background: var(--orange);
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink-dark);
+}
+
+.touch-dir {
+  width: 62px;
+  height: 62px;
+  font-size: 20px;
+}
+
+.touch-action-sm {
+  width: 58px;
+  height: 54px;
+  font-size: 10px;
+}
+
+.touch-jump {
+  width: 74px;
+  height: 74px;
+  font-size: 12px;
+  background: rgba(224, 49, 49, 0.85);
+}

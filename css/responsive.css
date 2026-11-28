@@ -1,0 +1,219 @@
+/* Responsive Rules for Desktop, Tablet, and Mobile */
+
+@media (max-width: 900px) {
+  .menu-stage {
+    max-width: 760px;
+    grid-template-columns: minmax(0, 1fr) minmax(245px, 0.8fr);
+    gap: 22px;
+    padding: 28px;
+  }
+
+  .menu-feature-strip {
+    gap: 7px;
+    font-size: 7px;
+  }
+
+  .game-hud {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .hud-cluster {
+    gap: 12px;
+  }
+
+  .hud-label {
+    font-size: 8px;
+  }
+
+  .hud-value {
+    font-size: 12px;
+  }
+
+  .hud-power,
+  .hud-buff {
+    display: none;
+  }
+
+  .hud-icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .howto-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .overlay-screen {
+    gap: 12px;
+    padding: 18px 14px;
+  }
+
+  .menu-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px 16px;
+  }
+
+  .menu-brand {
+    gap: 9px;
+  }
+
+  .title-lockup {
+    max-width: 390px;
+  }
+
+  .menu-tagline {
+    font-size: 15px;
+  }
+
+  .menu-feature-strip {
+    padding: 8px;
+  }
+
+  .menu-stats-line {
+    font-size: 10px;
+  }
+
+  .menu-buttons {
+    max-width: 380px;
+    gap: 8px;
+  }
+
+  .menu-buttons .pixel-btn-primary {
+    min-height: 52px;
+    font-size: 12px;
+  }
+
+  .menu-buttons .pixel-btn-secondary {
+    min-height: 40px;
+  }
+
+  .pixel-btn {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 11px;
+  }
+
+  .menu-control-hint {
+    font-size: 10px;
+  }
+
+  .game-hud {
+    padding: 8px 8px;
+    gap: 4px;
+  }
+
+  @media (max-height: 680px) and (min-width: 641px) {
+    .overlay-screen {
+      gap: 10px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    .menu-stage {
+      gap: 18px;
+      padding: 20px 28px;
+    }
+
+    .menu-brand {
+      gap: 9px;
+    }
+
+    .title-lockup {
+      max-width: 420px;
+    }
+
+    .menu-buttons {
+      gap: 7px;
+    }
+
+    .menu-buttons .pixel-btn-primary {
+      min-height: 52px;
+    }
+
+    .menu-buttons .pixel-btn-secondary {
+      min-height: 38px;
+    }
+  }
+
+  .hud-cluster {
+    gap: 6px;
+  }
+
+  .hud-label {
+    font-size: 7px;
+  }
+
+  .hud-value {
+    font-size: 10px;
+  }
+
+  .hud-icon {
+    width: 13px;
+    height: 13px;
+  }
+
+  .hud-hearts {
+    gap: 1px;
+  }
+
+  .hud-heart-svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .hud-icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .hud-icon-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .pixel-panel {
+    padding: 16px;
+  }
+
+  .panel-title {
+    font-size: 14px;
+  }
+
+  .victory-banner,
+  .gameover-banner {
+    font-size: 22px;
+  }
+
+  .touch-dir {
+    width: 54px;
+    height: 54px;
+  }
+
+  .touch-action-sm {
+    width: 50px;
+    height: 48px;
+    font-size: 9px;
+  }
+
+  .touch-jump {
+    width: 64px;
+    height: 64px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-lockup {
+    animation: none;
+  }
+
+  .transition-curtain,
+  .pixel-btn,
+  .level-card {
+    transition: none;
+  }
+}

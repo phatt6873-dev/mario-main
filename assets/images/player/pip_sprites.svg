@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64" viewBox="0 0 128 64" shape-rendering="crispEdges">
+  <!-- Pip Idle & Jump Pixel Reference Sheet -->
+  <rect width="128" height="64" fill="#1c7ed6"/>
+  <g transform="translate(8,8)">
+    <rect x="8" y="0" width="24" height="8" fill="#e03131"/>
+    <rect x="4" y="8" width="32" height="8" fill="#e03131"/>
+    <rect x="8" y="16" width="24" height="10" fill="#ffc9a3"/>
+    <rect x="22" y="18" width="4" height="6" fill="#1b1106"/>
+    <rect x="8" y="26" width="24" height="14" fill="#1c7ed6"/>
+    <rect x="6" y="40" width="10" height="8" fill="#6b3e26"/>
+    <rect x="24" y="40" width="10" height="8" fill="#6b3e26"/>
+  </g>
+  <g transform="translate(72,8)">
+    <rect x="8" y="0" width="24" height="8" fill="#fff9db"/>
+    <rect x="4" y="8" width="32" height="8" fill="#ffd43b"/>
+    <rect x="8" y="16" width="24" height="10" fill="#ffc9a3"/>
+    <rect x="8" y="26" width="24" height="14" fill="#e03131"/>
+    <rect x="6" y="40" width="10" height="8" fill="#6b3e26"/>
+    <rect x="24" y="40" width="10" height="8" fill="#6b3e26"/>
+  </g>
+</svg>

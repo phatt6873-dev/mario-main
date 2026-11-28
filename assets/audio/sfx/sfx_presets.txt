@@ -1,0 +1,2 @@
+Synthesized SFX Presets (implemented in js/audio.js):
+- jump, coin, bump, break, powerup_spawn, powerup, fireball, stomp, kick, hurt, boss_hit, win, gameover, click
