@@ -901,15 +901,26 @@ export class Game {
         }
       }
     } else if (theme === 'cave') {
-      // Cavern crystal pillars & stalactites (parallax 0.35)
-      for (let i = -1; i < 8; i++) {
-        const sx = i * 180 - ((camX * 0.35) % 180);
+      // Staggered rock shelves and crystal clusters create depth without striping the scene.
+      for (let i = -1; i < 7; i++) {
+        const sx = i * 220 - ((camX * 0.35) % 220);
+        const variation = (i + 3) % 3;
+        const ceilingDepth = 38 + variation * 18;
+        const floorHeight = 82 + variation * 24;
+
         ctx.fillStyle = '#1e293b';
-        ctx.fillRect(sx + 40, 0, 28, VIEWPORT_HEIGHT);
-        ctx.fillStyle = '#3b5bdb';
-        ctx.fillRect(sx + 105, 80, 14, 28);
+        ctx.fillRect(sx + 24, 0, 54, ceilingDepth);
+        ctx.fillRect(sx + 34, ceilingDepth - 8, 34, 18);
+        ctx.fillRect(sx + 142, VIEWPORT_HEIGHT - floorHeight, 46, floorHeight);
+        ctx.fillRect(sx + 132, VIEWPORT_HEIGHT - 48, 62, 48);
+
+        const crystalX = sx + 96;
+        const crystalY = 96 + variation * 42;
+        ctx.fillStyle = '#364fc7';
+        ctx.fillRect(crystalX + 4, crystalY, 12, 34);
+        ctx.fillRect(crystalX, crystalY + 10, 20, 14);
         ctx.fillStyle = '#748ffc';
-        ctx.fillRect(sx + 108, 84, 6, 16);
+        ctx.fillRect(crystalX + 7, crystalY + 4, 4, 20);
       }
     } else {
       // Lava / Final Castle arches & flickering wall torches

@@ -2,7 +2,7 @@
  * AABB collision detection and tilemap resolution helpers.
  */
 
-import { TILE_SIZE } from './physics.js';
+import { TILE_SIZE, PHYSICS } from './physics.js';
 
 export const SOLID_TILES = new Set([
   '#', // Ground dirt
@@ -151,13 +151,13 @@ export function resolveTileCollisionsY(entity, prevY, grid, revealedSet = null, 
       // Hidden invisible bonus blocks ('I') trigger when bumped from below
       if (ch === 'I' && (!revealedSet || !revealedSet.has(`${c},${topRow}`))) {
         entity.y = (topRow + 1) * TILE_SIZE;
-        entity.vy = 40;
+        entity.vy = PHYSICS.BLOCK_BUMP_VELOCITY;
         result.bumpedBlock = { col: c, row: topRow, tile: ch };
         break;
       }
       if (isTileSolid(ch, revealedSet, c, topRow)) {
         entity.y = (topRow + 1) * TILE_SIZE;
-        entity.vy = 40;
+        entity.vy = PHYSICS.BLOCK_BUMP_VELOCITY;
         result.bumpedBlock = { col: c, row: topRow, tile: ch };
         break;
       }

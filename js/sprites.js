@@ -14,8 +14,13 @@ function createOffscreen(w, h) {
   return { canvas: c, ctx };
 }
 
-function bakeMatrix(rows, palette, scale = 2) {
-  const h = rows.length;
+function bakeMatrix(rows, palette, scale = 2, trimTransparentBottom = false) {
+  let h = rows.length;
+  if (trimTransparentBottom) {
+    while (h > 0 && /^[. ]*$/.test(rows[h - 1])) {
+      h--;
+    }
+  }
   const w = rows[0].length;
   const { canvas, ctx } = createOffscreen(w * scale, h * scale);
   for (let y = 0; y < h; y++) {
@@ -573,17 +578,17 @@ export class SpriteBank {
 
   _initPlayer() {
     for (const [palName, pal] of Object.entries(PLAYER_PALETTES)) {
-      this.player[`small_${palName}_idle`] = bakeMatrix(PLAYER_SMALL_IDLE, pal, 2);
-      this.player[`small_${palName}_walk1`] = bakeMatrix(PLAYER_SMALL_WALK1, pal, 2);
-      this.player[`small_${palName}_walk2`] = bakeMatrix(PLAYER_SMALL_WALK2, pal, 2);
-      this.player[`small_${palName}_jump`] = bakeMatrix(PLAYER_SMALL_JUMP, pal, 2);
-      this.player[`small_${palName}_hurt`] = bakeMatrix(PLAYER_SMALL_HURT, pal, 2);
-      this.player[`small_${palName}_victory`] = bakeMatrix(PLAYER_SMALL_VICTORY, pal, 2);
+      this.player[`small_${palName}_idle`] = bakeMatrix(PLAYER_SMALL_IDLE, pal, 2, true);
+      this.player[`small_${palName}_walk1`] = bakeMatrix(PLAYER_SMALL_WALK1, pal, 2, true);
+      this.player[`small_${palName}_walk2`] = bakeMatrix(PLAYER_SMALL_WALK2, pal, 2, true);
+      this.player[`small_${palName}_jump`] = bakeMatrix(PLAYER_SMALL_JUMP, pal, 2, true);
+      this.player[`small_${palName}_hurt`] = bakeMatrix(PLAYER_SMALL_HURT, pal, 2, true);
+      this.player[`small_${palName}_victory`] = bakeMatrix(PLAYER_SMALL_VICTORY, pal, 2, true);
 
-      this.player[`big_${palName}_idle`] = bakeMatrix(PLAYER_BIG_IDLE, pal, 2);
-      this.player[`big_${palName}_walk1`] = bakeMatrix(PLAYER_BIG_WALK1, pal, 2);
-      this.player[`big_${palName}_walk2`] = bakeMatrix(PLAYER_BIG_WALK2, pal, 2);
-      this.player[`big_${palName}_jump`] = bakeMatrix(PLAYER_BIG_JUMP, pal, 2);
+      this.player[`big_${palName}_idle`] = bakeMatrix(PLAYER_BIG_IDLE, pal, 2, true);
+      this.player[`big_${palName}_walk1`] = bakeMatrix(PLAYER_BIG_WALK1, pal, 2, true);
+      this.player[`big_${palName}_walk2`] = bakeMatrix(PLAYER_BIG_WALK2, pal, 2, true);
+      this.player[`big_${palName}_jump`] = bakeMatrix(PLAYER_BIG_JUMP, pal, 2, true);
     }
   }
 

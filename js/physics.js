@@ -25,6 +25,7 @@ export const PHYSICS = {
   JUMP_BUFFER_TIME: 0.12,
   STOMP_BOUNCE_VELOCITY: -440,
   STOMP_HIGH_BOUNCE_VELOCITY: -580,
+  BLOCK_BUMP_VELOCITY: 180,
 };
 
 export function clampDeltaTime(rawDt) {

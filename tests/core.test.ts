@@ -102,6 +102,23 @@ test('tilemap X and Y collision prevents wall penetration and detects block bump
   const bumpRes = resolveTileCollisionsY(jumping, 102, grid);
   assert.deepEqual(bumpRes.bumpedBlock, { col: 3, row: 2, tile: '?' });
   assert.equal(jumping.y, 3 * TILE_SIZE);
+  assert.equal(jumping.vy, PHYSICS.BLOCK_BUMP_VELOCITY);
+
+  const breakGrid = ['.....', '..B..', '.....', '.....', 'GGGGG'];
+  const breaker = { x: 2 * TILE_SIZE + 4, y: 50, w: 24, h: 30, vx: 0, vy: -200 };
+  const breakRes = resolveTileCollisionsY(breaker, 60, breakGrid);
+  assert.deepEqual(breakRes.bumpedBlock, { col: 2, row: 1, tile: 'B' });
+  breakGrid[1] = '.....';
+
+  let landed = false;
+  for (let frame = 0; frame < 30 && !landed; frame++) {
+    const prevY = breaker.y;
+    breaker.vy = applyGravityAndClamp(breaker.vy, 1 / 60);
+    breaker.y += breaker.vy / 60;
+    landed = resolveTileCollisionsY(breaker, prevY, breakGrid).grounded;
+  }
+  assert.equal(landed, true);
+  assert.equal(breaker.y, 4 * TILE_SIZE - breaker.h);
 
   // Test wall pushout on X
   const wallGrid = ['....', '.S..', '....'];
@@ -124,6 +141,23 @@ test('all 5 worlds load cleanly with safe spawn, goal, enemies, and boss on worl
       assert.ok(lvl.boss !== null, `World ${id} must have a boss`);
     }
   }
+});
+
+test('world 3 cave has a broken ceiling and no floor gap wider than five tiles', () => {
+  const level = createLevel(3);
+  assert.ok(level.grid[0].includes('.'));
+
+  let gap = 0;
+  let widestGap = 0;
+  for (const tile of level.grid[15]) {
+    if (tile === '.') {
+      gap++;
+      widestGap = Math.max(widestGap, gap);
+    } else {
+      gap = 0;
+    }
+  }
+  assert.ok(widestGap <= 5, `Cave floor gap is too wide: ${widestGap} tiles`);
 });
 
 test('camera clamps strictly within level boundaries', () => {

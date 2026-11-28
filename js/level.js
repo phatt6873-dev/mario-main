@@ -284,52 +284,78 @@ function createWorld2() {
 function createWorld3() {
   const cols = 165;
   const g = buildEmptyGrid(cols);
-  // Cavern roof
-  fillRect(g, 0, 0, cols, 2, 'C');
-  fillRect(g, 20, 2, 4, 2, 'S');
-  fillRect(g, 52, 2, 6, 2, 'C');
-  fillRect(g, 92, 2, 6, 2, 'C');
-  fillRect(g, 128, 2, 5, 2, 'S');
+  // Broken ceiling shelves and stalactites leave open space above the route.
+  fillRect(g, 0, 0, 8, 2, 'C');
+  fillRect(g, 12, 0, 7, 2, 'S');
+  fillRect(g, 13, 2, 5, 1, 'S');
+  fillRect(g, 15, 3, 2, 1, 'S');
+  fillRect(g, 24, 0, 8, 2, 'C');
+  fillRect(g, 39, 0, 8, 2, 'S');
+  fillRect(g, 40, 2, 6, 1, 'S');
+  fillRect(g, 42, 3, 2, 1, 'S');
+  fillRect(g, 54, 0, 10, 2, 'C');
+  fillRect(g, 70, 0, 7, 2, 'S');
+  fillRect(g, 71, 2, 5, 1, 'S');
+  fillRect(g, 73, 3, 2, 1, 'S');
+  fillRect(g, 84, 0, 9, 2, 'C');
+  fillRect(g, 101, 0, 8, 2, 'S');
+  fillRect(g, 102, 2, 6, 1, 'S');
+  fillRect(g, 104, 3, 2, 1, 'S');
+  fillRect(g, 117, 0, 9, 2, 'C');
+  fillRect(g, 134, 0, 8, 2, 'S');
+  fillRect(g, 135, 2, 6, 1, 'S');
+  fillRect(g, 137, 3, 2, 1, 'S');
+  fillRect(g, 150, 0, 8, 2, 'C');
+  fillRect(g, 161, 0, 4, 2, 'C');
+  fillRect(g, 5, 2, 2, 2, 'C');
+  fillRect(g, 28, 2, 2, 2, 'C');
+  fillRect(g, 57, 2, 3, 3, 'C');
+  fillRect(g, 87, 2, 2, 3, 'C');
+  fillRect(g, 120, 2, 2, 3, 'C');
+  fillRect(g, 153, 2, 3, 3, 'C');
 
-  addGround(g, 0, 24, 15, 'C', 'S');
-  addGround(g, 29, 54, 15, 'C', 'S');
-  addGround(g, 64, 92, 15, 'C', 'S');
-  addGround(g, 104, 134, 15, 'C', 'S');
-  addGround(g, 140, cols - 1, 15, 'C', 'S');
+  // Short floor sections are connected by low bridges or moving lifts.
+  addGround(g, 0, 23, 15, 'C', 'S');
+  addGround(g, 29, 53, 15, 'C', 'S');
+  addGround(g, 59, 83, 15, 'C', 'S');
+  addGround(g, 88, 112, 15, 'C', 'S');
+  addGround(g, 118, 142, 15, 'C', 'S');
+  addGround(g, 147, cols - 1, 15, 'C', 'S');
+  fillRect(g, 24, 15, 5, 1, '=');
+  fillRect(g, 84, 15, 4, 1, '=');
+  fillRect(g, 143, 15, 4, 1, '=');
 
-  // Early cave blocks + Mushroom
-  fillRect(g, 14, 11, 4, 1, 'S');
-  g[11][15] = 'M';
-  g[11][17] = '?';
+  // Crystal ledges and rewards sit close enough to reach from the cave floor.
+  fillRect(g, 10, 11, 4, 1, 'S');
+  g[11][11] = 'M';
+  g[11][12] = '?';
+  fillRect(g, 15, 12, 7, 1, '=');
+  fillRect(g, 17, 14, 3, 1, '^');
+  addCoinArc(g, 16, 10, 5);
 
-  // Crystal spike pit + bridge
-  fillRect(g, 19, 14, 3, 1, '^');
-  fillRect(g, 18, 10, 5, 1, '=');
-  addCoinArc(g, 18, 8, 5);
-
-  // Cavern platforms & Fire Flower
-  fillRect(g, 35, 11, 5, 1, 'B');
-  g[11][37] = 'F';
+  fillRect(g, 37, 11, 5, 1, 'C');
+  g[11][39] = 'F';
   fillRect(g, 43, 14, 3, 1, '^');
-  fillRect(g, 42, 10, 5, 1, '=');
+  fillRect(g, 42, 12, 5, 1, '=');
+  addCoinArc(g, 37, 9, 5);
 
-  // Moving platform gap 1 (cols 55..63)
-  // Crystal alcove
-  fillRect(g, 70, 11, 5, 1, 'C');
-  g[11][72] = 'V';
-  fillRect(g, 78, 8, 6, 1, '=');
-  addCoinArc(g, 78, 6, 6);
-  g[7][81] = '1';
+  addCoinArc(g, 52, 10, 6);
+  fillRect(g, 70, 11, 4, 1, 'C');
+  g[11][71] = 'V';
+  addCoinArc(g, 69, 9, 5);
 
-  // Moving platform gap 2 (cols 93..103)
-  fillRect(g, 110, 11, 4, 1, 'S');
-  g[11][112] = '*';
-  fillRect(g, 118, 14, 4, 1, '^');
-  fillRect(g, 117, 10, 6, 1, '=');
-  addCoinArc(g, 118, 8, 5);
+  fillRect(g, 94, 11, 6, 1, 'S');
+  g[11][96] = '*';
+  fillRect(g, 98, 14, 3, 1, '^');
+  fillRect(g, 96, 12, 6, 1, '=');
+  addCoinArc(g, 92, 9, 5);
 
-  addStairs(g, 144, 4, 1, 15, 'S');
-  g[14][154] = 'X';
+  fillRect(g, 124, 11, 5, 1, 'C');
+  g[11][126] = '1';
+  addCoinArc(g, 130, 9, 5);
+
+  addStairs(g, 150, 3, 1, 15, 'S');
+  g[14][159] = 'X';
 
   return finalizeLevel({
     id: 3,
@@ -343,19 +369,18 @@ function createWorld3() {
     skyTop: '#0f172a',
     skyBottom: '#1e293b',
     movingPlatforms: [
-      { x: 56 * TILE_SIZE, y: 13 * TILE_SIZE, w: 96, h: 16, minX: 55 * TILE_SIZE, maxX: 61 * TILE_SIZE, vx: 85, vy: 0 },
-      { x: 95 * TILE_SIZE, y: 12 * TILE_SIZE, w: 96, h: 16, minX: 93 * TILE_SIZE, maxX: 100 * TILE_SIZE, vx: 95, vy: 0 },
-      { x: 135 * TILE_SIZE, y: 13 * TILE_SIZE, w: 80, h: 16, minY: 10 * TILE_SIZE, maxY: 14 * TILE_SIZE, vx: 0, vy: 65 },
+      { x: 54 * TILE_SIZE, y: 15 * TILE_SIZE, w: 96, h: 16, minX: 53 * TILE_SIZE, maxX: 60 * TILE_SIZE, vx: 70, vy: 0 },
+      { x: 113 * TILE_SIZE, y: 15 * TILE_SIZE, w: 96, h: 16, minX: 112 * TILE_SIZE, maxX: 119 * TILE_SIZE, vx: 80, vy: 0 },
     ],
     enemies: [
       { type: 'goomba', col: 13, row: 14 },
-      { type: 'guard', col: 32, row: 14 },
+      { type: 'guard', col: 34, row: 14 },
       { type: 'flyer', col: 48, row: 9 },
       { type: 'guard', col: 68, row: 14 },
-      { type: 'flyer', col: 86, row: 10 },
-      { type: 'koopa', col: 108, row: 14 },
-      { type: 'guard', col: 126, row: 14 },
-      { type: 'flyer', col: 137, row: 8 },
+      { type: 'flyer', col: 91, row: 10 },
+      { type: 'koopa', col: 128, row: 14 },
+      { type: 'guard', col: 154, row: 14 },
+      { type: 'flyer', col: 137, row: 9 },
     ],
   });
 }
