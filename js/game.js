@@ -275,7 +275,7 @@ export class Game {
     if (this.state === 'victory') {
       this.particles.update(dt);
       this.popups.update(dt);
-      this.player.update(dt, this.input, this.level, this.revealedHidden, this.movingPlatforms, {});
+      this.player.update(dt, this.input, this.level, this.grid, this.revealedHidden, this.movingPlatforms, {});
       this.fireworkTimer -= dt;
       if (this.fireworkTimer <= 0) {
         this.fireworkTimer = 0.45;
@@ -321,7 +321,7 @@ export class Game {
 
     // Handle player death tumble before respawn / game over
     if (!this.player.alive) {
-      this.player.update(dt, this.input, this.level, this.revealedHidden, this.movingPlatforms, {});
+      this.player.update(dt, this.input, this.level, this.grid, this.revealedHidden, this.movingPlatforms, {});
       this.deathDelayTimer -= dt;
       if (this.deathDelayTimer <= 0) {
         if (this.lives > 0) {
@@ -356,7 +356,7 @@ export class Game {
     this._updateMovingPlatforms(dt);
 
     // Update player
-    this.player.update(dt, this.input, this.level, this.revealedHidden, this.movingPlatforms, {
+    this.player.update(dt, this.input, this.level, this.grid, this.revealedHidden, this.movingPlatforms, {
       onJump: (x, y) => {
         this.audio.playSfx('jump');
         this.particles.burst(x, y, 5, '#fff9db', 75, 240);

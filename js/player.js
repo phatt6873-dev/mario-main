@@ -59,7 +59,7 @@ export class Player {
     }
   }
 
-  update(dt, input, levelData, revealedSet, movingPlatforms, callbacks) {
+  update(dt, input, levelData, grid, revealedSet, movingPlatforms, callbacks) {
     this.prevBottom = this.y + this.h;
 
     // Dampen squash-and-stretch smoothly
@@ -87,7 +87,7 @@ export class Player {
       this.vy = applyGravityAndClamp(this.vy, dt);
       const prevY = this.y;
       this.y += this.vy * dt;
-      resolveTileCollisionsY(this, prevY, levelData.grid, revealedSet, movingPlatforms);
+      resolveTileCollisionsY(this, prevY, grid, revealedSet, movingPlatforms);
       return;
     }
 
@@ -169,19 +169,19 @@ export class Player {
       this.x = levelData.width - this.w;
       this.vx = 0;
     }
-    resolveTileCollisionsX(this, levelData.grid, revealedSet);
+    resolveTileCollisionsX(this, grid, revealedSet);
 
     // Vertical movement & AABB resolution
     const wasGrounded = this.grounded;
     const prevY = this.y;
     this.y += this.vy * dt;
-    const resY = resolveTileCollisionsY(this, prevY, levelData.grid, revealedSet, movingPlatforms);
+    const resY = resolveTileCollisionsY(this, prevY, grid, revealedSet, movingPlatforms);
     this.grounded = resY.grounded;
 
     // Carry with moving platform
     if (resY.ridingPlatform) {
       this.x += resY.ridingPlatform.dx;
-      resolveTileCollisionsX(this, levelData.grid, revealedSet);
+      resolveTileCollisionsX(this, grid, revealedSet);
     }
 
     if (!wasGrounded && this.grounded) {

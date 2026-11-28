@@ -23,6 +23,7 @@ import {
   resetSaveData,
 } from '../js/storage.js';
 import { Camera } from '../js/camera.js';
+import { Player } from '../js/player.js';
 
 test('clampDeltaTime caps large frame spikes to 0.05s and rejects negatives', () => {
   assert.equal(clampDeltaTime(0.016), 0.016);
@@ -126,6 +127,22 @@ test('tilemap X and Y collision prevents wall penetration and detects block bump
   const hit = resolveTileCollisionsX(runner, wallGrid);
   assert.equal(hit.right, true);
   assert.equal(runner.x, TILE_SIZE - 24);
+});
+
+test('player collision uses the mutable grid after a brick is broken', () => {
+  const player = new Player(2 * TILE_SIZE + 4, 2);
+  const input = {
+    held: { right: false, left: false, run: false, jump: false },
+    consumeEdge: () => false,
+  };
+  const originalGrid = ['.....', '..B..', '.....', 'GGGGG'];
+  const mutableGrid = ['.....', '.....', '.....', 'GGGGG'];
+
+  player.update(1 / 60, input, { width: 5 * TILE_SIZE, grid: originalGrid }, mutableGrid, null, [], {});
+
+  assert.equal(player.grounded, false);
+  assert.ok(player.y > 2);
+  assert.equal(originalGrid[1][2], 'B');
 });
 
 test('all 5 worlds load cleanly with safe spawn, goal, enemies, and boss on worlds 4 & 5', () => {
