@@ -47,7 +47,6 @@ export class UIManager {
 
       modalLevels: document.getElementById('modal-levels'),
       levelGrid: document.getElementById('level-grid'),
-      modalHowto: document.getElementById('modal-howto'),
       modalSettings: document.getElementById('modal-settings'),
       modalAbout: document.getElementById('modal-about'),
       modalPause: document.getElementById('modal-pause'),
@@ -75,10 +74,12 @@ export class UIManager {
 
       touchControls: document.getElementById('touch-controls'),
       curtain: document.getElementById('transition-curtain'),
+      canvas: document.getElementById('game-canvas'),
     };
 
     this._lastHud = {};
     this._settingsSource = 'menu';
+    this._modalReturnFocus = new Map();
     this._bindEvents();
   }
 
@@ -90,10 +91,6 @@ export class UIManager {
     document.getElementById('btn-levels')?.addEventListener('click', () => {
       this.cb.onClickSfx?.();
       this.openModal('modal-levels');
-    });
-    document.getElementById('btn-howto')?.addEventListener('click', () => {
-      this.cb.onClickSfx?.();
-      this.openModal('modal-howto');
     });
     document.getElementById('btn-settings')?.addEventListener('click', () => {
       this.cb.onClickSfx?.();
@@ -110,10 +107,48 @@ export class UIManager {
         this.cb.onClickSfx?.();
         const id = btn.getAttribute('data-close-modal');
         this.closeModal(id);
-        if (id === 'modal-settings' && this._settingsSource === 'pause') {
-          this.els.modalPause.classList.remove('hidden');
-        }
+        this._restoreSettingsSource(id);
       });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      const openModals = Array.from(document.querySelectorAll('.modal-backdrop:not(.hidden)'));
+      const modal = openModals[openModals.length - 1];
+      if (!modal) return;
+
+      if (
+        event.key === 'Escape' &&
+        ['modal-levels', 'modal-settings', 'modal-about'].includes(modal.id)
+      ) {
+        event.preventDefault();
+        event.stopPropagation();
+        this.closeModal(modal.id);
+        this._restoreSettingsSource(modal.id);
+        return;
+      }
+
+      if (event.key === 'Escape' && modal.id === 'modal-pause') {
+        event.preventDefault();
+        event.stopPropagation();
+        this.cb.onTogglePause?.();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+      const focusable = this._getFocusableElements(modal);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!modal.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     });
 
     this.els.btnMute?.addEventListener('click', (e) => {
@@ -196,26 +231,51 @@ export class UIManager {
   }
 
   openModal(id) {
-    document.getElementById(id)?.classList.remove('hidden');
+    const modal = document.getElementById(id);
+    if (!modal || !modal.classList.contains('hidden')) return;
+    this._modalReturnFocus.set(id, document.activeElement);
+    modal.classList.remove('hidden');
+    this._getFocusableElements(modal)[0]?.focus();
   }
 
   closeModal(id) {
-    document.getElementById(id)?.classList.add('hidden');
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    modal.classList.add('hidden');
+    const returnFocus = this._modalReturnFocus.get(id);
+    this._modalReturnFocus.delete(id);
+    if (returnFocus?.isConnected && !returnFocus.closest('.hidden')) returnFocus.focus();
+  }
+
+  _restoreSettingsSource(id) {
+    if (id === 'modal-settings' && this._settingsSource === 'pause') {
+      this.els.modalPause.classList.remove('hidden');
+      document.getElementById('btn-pause-settings')?.focus();
+    }
+  }
+
+  _getFocusableElements(container) {
+    return Array.from(
+      container.querySelectorAll(
+        'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((element) => !element.closest('.hidden'));
   }
 
   closeAllModals() {
     [
       'modal-levels',
-      'modal-howto',
       'modal-settings',
       'modal-about',
       'modal-pause',
       'modal-victory',
       'modal-gameover',
-    ].forEach((id) => this.closeModal(id));
+    ].forEach((id) => document.getElementById(id)?.classList.add('hidden'));
+    this._modalReturnFocus.clear();
   }
 
   setStateView(state, saveData) {
+    const previousState = document.body.dataset.state;
     document.body.dataset.state = state;
     this.closeAllModals();
 
@@ -225,14 +285,16 @@ export class UIManager {
       this.els.bossHud.classList.add('hidden');
       this.els.touchControls.classList.add('hidden');
       this.refreshMenuStats(saveData);
+      if (previousState !== 'title') document.getElementById('btn-play')?.focus();
     } else if (state === 'playing') {
       this.els.screenMenu.classList.add('hidden');
       this.els.hud.classList.remove('hidden');
       this.updateTouchVisibility(saveData.settings.touchMode);
+      this.els.canvas.focus();
     } else if (state === 'paused') {
       this.els.screenMenu.classList.add('hidden');
       this.els.hud.classList.remove('hidden');
-      this.els.modalPause.classList.remove('hidden');
+      this.openModal('modal-pause');
     } else if (state === 'gameover') {
       this.els.screenMenu.classList.add('hidden');
       this.els.bossHud.classList.add('hidden');
@@ -243,8 +305,9 @@ export class UIManager {
   refreshMenuStats(saveData) {
     this.els.menuBestScore.textContent = String(saveData.bestScore).padStart(6, '0');
     this.els.menuTotalCoins.textContent = String(saveData.totalCoins);
-    this.els.menuWorldsUnlocked.textContent = `${WORLD_METADATA.length}/${WORLD_METADATA.length}`;
+    this.els.menuWorldsUnlocked.textContent = `${saveData.unlockedWorlds}/${WORLD_METADATA.length}`;
     this.renderLevelSelect(saveData);
+    this.cb.onHomepageRefresh?.(saveData);
     this.syncSettingsUI(saveData.settings);
   }
 
@@ -252,16 +315,26 @@ export class UIManager {
     this.els.levelGrid.innerHTML = '';
     for (const w of WORLD_METADATA) {
       const best = saveData.worldBestScores[w.id] || 0;
+      const unlocked = w.id <= saveData.unlockedWorlds;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'level-card';
+      btn.classList.toggle('is-locked', !unlocked);
+      btn.setAttribute('aria-disabled', String(!unlocked));
+      btn.setAttribute(
+        'aria-label',
+        unlocked
+          ? `Chọn màn ${w.code}: ${w.name}, điểm cao ${String(best).padStart(6, '0')}`
+          : `Màn ${w.code}: ${w.name}, đang khóa. Hoàn thành màn trước để mở.`,
+      );
       btn.innerHTML = `
         <span class="level-card-swatch" style="background:${w.swatch}"></span>
         <span class="level-card-world">WORLD ${w.code}</span>
         <span class="level-card-title">${w.name}</span>
-        <span class="level-card-meta">Best: ${String(best).padStart(6, '0')}</span>
+        <span class="level-card-meta">${unlocked ? `Best: ${String(best).padStart(6, '0')}` : 'LOCKED · Hoàn thành màn trước'}</span>
       `;
       btn.addEventListener('click', () => {
+        if (!unlocked) return;
         btn.blur();
         this.closeModal('modal-levels');
         this.cb.onPlay?.(w.id);

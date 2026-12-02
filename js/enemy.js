@@ -8,7 +8,7 @@ import { drawSpriteFlipped } from './sprites.js';
 
 export class Enemy {
   constructor({ type, x, y, bossConfig = null }) {
-    this.type = type; // 'goomba' | 'koopa' | 'flyer' | 'guard' | 'boss'
+    this.type = type; // 'mushroom' | 'thorn_turtle' | 'flyer' | 'guard' | 'boss'
     this.x = x;
     this.y = y;
     this.spawnY = y;
@@ -28,7 +28,7 @@ export class Enemy {
       this.hp = 2;
       this.maxHp = 2;
       this.vx = -65;
-    } else if (type === 'koopa') {
+    } else if (type === 'thorn_turtle') {
       this.w = 28;
       this.h = 32;
       this.hp = 1;
@@ -97,7 +97,7 @@ export class Enemy {
       return;
     }
 
-    // Grounded patrol (goomba & koopa)
+    // Grounded patrol (mushroom & thorn_turtle)
     this.vy = applyGravityAndClamp(this.vy, dt);
     this.x += this.vx * dt;
     const wall = resolveTileCollisionsX(this, grid, revealedSet);
@@ -282,14 +282,14 @@ export class Enemy {
 
     const frame = Math.floor(this.animTimer * 6) % 2 === 0 ? '1' : '2';
 
-    if (this.type === 'goomba') {
-      const img = this.squashed ? sprites.enemies.goomba_squash : sprites.enemies[`goomba_${frame}`];
+    if (this.type === 'mushroom') {
+      const img = this.squashed ? sprites.enemies.mushroom_squash : sprites.enemies[`mushroom_${frame}`];
       ctx.drawImage(img, Math.round(this.x - 2), Math.round(this.y - 4), 32, 32);
-    } else if (this.type === 'koopa') {
+    } else if (this.type === 'thorn_turtle') {
       if (this.shellState !== 'walk') {
-        ctx.drawImage(sprites.enemies.koopa_shell, Math.round(this.x - 2), Math.round(this.y + 4), 32, 24);
+        ctx.drawImage(sprites.enemies.thorn_turtle_shell, Math.round(this.x - 2), Math.round(this.y + 4), 32, 24);
       } else {
-        drawSpriteFlipped(ctx, sprites.enemies[`koopa_${frame}`], this.x - 2, this.y, 32, 32, this.facing > 0);
+        drawSpriteFlipped(ctx, sprites.enemies[`thorn_turtle_${frame}`], this.x - 2, this.y, 32, 32, this.facing > 0);
       }
     } else if (this.type === 'flyer') {
       drawSpriteFlipped(ctx, sprites.enemies[`flyer_${frame}`], this.x - 1, this.y, 32, 24, this.facing > 0);

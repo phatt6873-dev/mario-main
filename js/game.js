@@ -445,8 +445,8 @@ export class Game {
 
       if (!enemy.alive) continue;
 
-      // Sliding Koopa shell knocks out other enemies
-      if (enemy.type === 'koopa' && enemy.shellState === 'shell_slide') {
+      // The thorn-turtle shell knocks out other enemies while sliding.
+      if (enemy.type === 'thorn_turtle' && enemy.shellState === 'shell_slide') {
         for (const other of this.enemies) {
           if (other === enemy || !other.alive || other.type === 'boss') continue;
           if (aabbIntersects(enemy, other)) {
@@ -486,7 +486,7 @@ export class Game {
     // Keep hero Pip clearly visible on the left grass while clouds & coins animate
     this.coinsList.forEach((c) => c.update(dt));
     for (const enemy of this.enemies) {
-      if (enemy.type === 'goomba' || enemy.type === 'koopa') {
+      if (enemy.type === 'mushroom' || enemy.type === 'thorn_turtle') {
         enemy.update(dt, this.player, this.grid, this.revealedHidden, null);
       }
     }
@@ -627,8 +627,8 @@ export class Game {
       return;
     }
 
-    // Idle Koopa shell gets kicked!
-    if (enemy.type === 'koopa' && enemy.shellState === 'shell_idle') {
+    // Kick an idle thorn-turtle shell.
+    if (enemy.type === 'thorn_turtle' && enemy.shellState === 'shell_idle') {
       const kickDir = this.player.x + this.player.w * 0.5 < enemy.x + enemy.w * 0.5 ? 1 : -1;
       enemy.shellState = 'shell_slide';
       enemy.vx = kickDir * 330;
@@ -644,7 +644,7 @@ export class Game {
       this.player.scaleX = 1.2;
       this.player.scaleY = 0.8;
 
-      if (enemy.type === 'koopa' && enemy.shellState === 'walk') {
+      if (enemy.type === 'thorn_turtle' && enemy.shellState === 'walk') {
         enemy.shellState = 'shell_idle';
         enemy.vx = 0;
         enemy.h = 22;
@@ -676,7 +676,7 @@ export class Game {
     }
 
     if (enemy.hp <= 0) {
-      if (enemy.type === 'goomba') {
+      if (enemy.type === 'mushroom') {
         enemy.squash();
       } else {
         enemy.knockOut(hitDir);
@@ -791,6 +791,14 @@ export class Game {
 
     this.saveData = recordLevelCompletion(this.saveData, this.currentWorldId, this.score, this.coins);
     saveGameData(this.saveData);
+    window.dispatchEvent(new CustomEvent('pip:score', {
+      detail: {
+        world: this.currentWorldId,
+        score: this.score,
+        coins: this.coins,
+        timeMs: Math.round(this.elapsedTime * 1000),
+      },
+    }));
 
     this.audio.stopMusic();
     this.audio.playSfx('win');

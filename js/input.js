@@ -76,10 +76,16 @@ export class InputManager {
 
   _onKeyDown(e) {
     const code = e.code;
+    const activeElement = document.activeElement;
+    const interactiveFocus =
+      activeElement?.matches?.('button, a[href], input, textarea, select, [role="button"], [role="link"], [contenteditable="true"]') ||
+      activeElement?.isContentEditable;
+
+    if (interactiveFocus && code !== 'Escape' && code !== 'KeyP') return;
+
     if (
       ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code) &&
-      document.activeElement?.tagName !== 'INPUT' &&
-      document.activeElement?.tagName !== 'SELECT'
+      !interactiveFocus
     ) {
       e.preventDefault();
     }

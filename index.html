@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>Super Pip: Pixel Kingdom — 2D Platformer</title>
-    <meta name="description" content="A complete 2D retro pixel-art side-scrolling platformer built with HTML5, CSS3, ES6+ JavaScript, Canvas 2D API, and Web Audio API." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Super Pip: Pixel Kingdom — Game đi cảnh 2D</title>
+    <meta name="description" content="Khám phá năm thế giới pixel, thu thập vật phẩm và chinh phục các trùm cuối cùng Pip." />
     <meta property="og:title" content="Super Pip: Pixel Kingdom" />
-    <meta property="og:description" content="Classic 2D side-scrolling pixel platformer with 5 worlds, power-ups, bosses, and chiptune audio." />
+    <meta property="og:description" content="Khám phá năm thế giới pixel, thu thập vật phẩm và chinh phục các trùm cuối cùng Pip." />
     <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Pixelify+Sans:wght@400..700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap&subset=vietnamese" rel="stylesheet" />
     <link rel="stylesheet" href="./css/style.css" />
     <link rel="stylesheet" href="./css/menu.css" />
     <link rel="stylesheet" href="./css/game.css" />
@@ -18,6 +18,8 @@
   </head>
   <body data-state="title" data-world="1" data-score="0" data-coins="0" data-lives="3">
     <main id="app-shell" class="app-shell">
+      <a class="skip-link" href="#the-gioi">Bỏ qua điều hướng, đến phần thế giới</a>
+
       <!-- Live 2D Game Canvas -->
       <div id="canvas-stage" class="canvas-stage">
         <canvas
@@ -25,8 +27,13 @@
           data-testid="game-canvas"
           width="960"
           height="540"
-          aria-label="Super Pip Pixel Kingdom game canvas"
+          tabindex="0"
+          aria-label="Màn chơi Super Pip: Pixel Kingdom"
+          aria-describedby="game-canvas-instructions"
         ></canvas>
+        <p id="game-canvas-instructions" class="sr-only">
+          Khi chơi, di chuyển bằng A và D hoặc phím mũi tên; nhảy bằng Space; chạy bằng Shift; bắn bằng X.
+        </p>
       </div>
 
       <!-- Screen Transition Curtain -->
@@ -121,65 +128,310 @@
       </div>
 
       <!-- Main Menu Overlay -->
-      <section id="screen-menu" class="overlay-screen screen-menu" aria-label="Main menu">
-        <div class="menu-stage">
-          <div class="menu-brand">
-            <p class="menu-kicker">A NEW PIXEL ADVENTURE</p>
-            <div class="title-lockup" aria-label="Super Pip Pixel Kingdom">
-              <svg class="title-emblem" viewBox="0 0 640 164" role="img" aria-label="Super Pip Pixel Kingdom Logo">
-                <rect x="26" y="18" width="596" height="128" rx="8" fill="#1b1106" />
-                <rect x="20" y="10" width="596" height="128" rx="8" fill="#d9480f" stroke="#1b1106" stroke-width="6" />
-                <rect x="30" y="20" width="576" height="108" rx="4" fill="#f76707" stroke="#ffd43b" stroke-width="4" />
-                <rect x="40" y="30" width="10" height="10" fill="#ffd43b" stroke="#1b1106" stroke-width="2" />
-                <rect x="586" y="30" width="10" height="10" fill="#ffd43b" stroke="#1b1106" stroke-width="2" />
-                <rect x="40" y="108" width="10" height="10" fill="#ffd43b" stroke="#1b1106" stroke-width="2" />
-                <rect x="586" y="108" width="10" height="10" fill="#ffd43b" stroke="#1b1106" stroke-width="2" />
-                <g transform="translate(0 7)">
-                  <text x="318" y="66" text-anchor="middle" class="svg-title-main" fill="#1b1106" dx="4" dy="4">SUPER PIP</text>
-                  <text x="318" y="66" text-anchor="middle" class="svg-title-main" fill="#fff9db" stroke="#1b1106" stroke-width="5" paint-order="stroke">SUPER PIP</text>
-                  <text x="318" y="106" text-anchor="middle" class="svg-title-sub" fill="#1b1106" dx="3" dy="3">PIXEL KINGDOM</text>
-                  <text x="318" y="106" text-anchor="middle" class="svg-title-sub" fill="#ffd43b" stroke="#1b1106" stroke-width="4" paint-order="stroke">PIXEL KINGDOM</text>
-                </g>
-              </svg>
+      <section id="screen-menu" class="overlay-screen screen-menu" aria-label="Trang chủ Super Pip">
+        <div class="home-page">
+          <nav class="home-nav" aria-label="Điều hướng trang chủ">
+            <a class="home-wordmark" href="#home-top" aria-label="SP Pixel Kingdom - lên đầu trang">
+              <span class="home-wordmark-icon">SP</span>
+              <span>PIXEL KINGDOM</span>
+              <span class="home-mascot" role="img" aria-label="Nhân vật Pip đang chạy">
+                <img class="home-mascot-sheet" src="./assets/images/player/pip-walk-cycle.svg" alt="" />
+              </span>
+            </a>
+            <div class="home-nav-links">
+              <a href="#the-gioi">Thế giới</a>
+              <a href="#gioi-thieu">Giới thiệu</a>
+              <a href="#ho-so">Hồ sơ</a>
             </div>
-            <p class="menu-tagline">Run, jump and conquer five colorful worlds.</p>
-            <div class="menu-feature-strip" aria-label="Game features">
-              <span>5 WORLDS</span><i></i><span>POWER-UPS</span><i></i><span>BOSSES</span>
+          </nav>
+          <div id="home-top" class="menu-stage" tabindex="-1">
+          <div class="menu-brand">
+            <p class="menu-kicker">MỘT CUỘC PHIÊU LƯU PIXEL MỚI</p>
+            <h1 class="home-title">
+              <span class="sr-only">Super Pip: Pixel Kingdom</span>
+              <span class="title-lockup" aria-hidden="true">
+                <span class="title-emblem">SP</span>
+                <span class="title-name">PIXEL KINGDOM</span>
+                <span class="title-mascot">
+                  <img class="title-mascot-sheet" src="./assets/images/player/pip-walk-cycle.svg" alt="" />
+                </span>
+              </span>
+            </h1>
+            <p class="menu-tagline">Chạy, nhảy và chinh phục năm thế giới đầy màu sắc.</p>
+            <figure class="hero-gameplay">
+              <img
+                class="hero-gameplay-image"
+                src="./media/gameplay/world1.webp"
+                width="1280"
+                height="720"
+                alt="Pip đang chạy trong màn chơi Đồng cỏ xanh, hiển thị giao diện gameplay thật"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <figcaption class="hero-gameplay-caption">GAMEPLAY THẬT · THẾ GIỚI 1-1</figcaption>
+            </figure>
+            <div class="menu-feature-strip" aria-label="Điểm nổi bật của trò chơi">
+              <span>5 THẾ GIỚI</span><i></i><span>VẬT PHẨM</span><i></i><span>TRÙM CUỐI</span>
             </div>
             <p class="menu-stats-line tabular-nums">
-              BEST <span id="menu-best-score">000000</span>
+              ĐIỂM CAO <span id="menu-best-score">000000</span>
               <span class="menu-stat-divider">/</span>
-              COINS <span id="menu-total-coins">0</span>
+              XU <span id="menu-total-coins">0</span>
               <span class="menu-stat-divider">/</span>
-              WORLDS <span id="menu-worlds-unlocked">1/5</span>
+              THẾ GIỚI <span id="menu-worlds-unlocked">1/5</span>
             </p>
           </div>
 
-          <nav class="menu-buttons" aria-label="Primary actions">
+          <nav class="menu-buttons" aria-label="Lựa chọn trò chơi">
             <button id="btn-play" type="button" class="pixel-btn pixel-btn-primary" data-start="true">
-              <span class="menu-play-icon" aria-hidden="true">▶</span> START GAME
+              <span class="menu-play-icon" aria-hidden="true">▶</span> CHƠI NGAY
             </button>
             <button id="btn-levels" type="button" class="pixel-btn pixel-btn-secondary">
-              LEVEL SELECT
+              CHỌN MÀN CHƠI
             </button>
-            <button id="btn-howto" type="button" class="pixel-btn pixel-btn-secondary">
-              HOW TO PLAY
-            </button>
+            <a id="btn-howto" href="#cach-choi" class="pixel-btn pixel-btn-secondary">CÁCH CHƠI</a>
             <button id="btn-settings" type="button" class="pixel-btn pixel-btn-secondary">
-              SETTINGS
+              CÀI ĐẶT
             </button>
             <button id="btn-about" type="button" class="pixel-btn pixel-btn-secondary">
-              ABOUT
+              GIỚI THIỆU
             </button>
           </nav>
         </div>
 
         <p class="menu-control-hint">
-          <span>MOVE <kbd>A</kbd><kbd>D</kbd></span>
-          <span>JUMP <kbd>SPACE</kbd></span>
-          <span>RUN <kbd>SHIFT</kbd></span>
-          <span>FIRE <kbd>X</kbd></span>
+          <span>DI CHUYỂN <kbd>A</kbd><kbd>D</kbd></span>
+          <span>NHẢY <kbd>SPACE</kbd></span>
+          <span>CHẠY <kbd>SHIFT</kbd></span>
+          <span>BẮN <kbd>X</kbd></span>
         </p>
+
+        <section id="the-gioi" class="home-section home-reveal" tabindex="-1" aria-labelledby="worlds-heading">
+          <div class="home-section-heading">
+            <div>
+              <p class="home-eyebrow">CHỌN HÀNH TRÌNH</p>
+              <h2 id="worlds-heading">Khám phá các thế giới</h2>
+            </div>
+            <p>Mỗi vùng đất có thử thách, kẻ địch và trận đấu trùm riêng.</p>
+          </div>
+          <div class="world-filter-bar">
+            <div class="world-filters" role="group" aria-label="Lọc thế giới theo độ khó">
+              <button type="button" class="world-filter is-active" data-world-filter="all" aria-pressed="true">Tất cả</button>
+              <button type="button" class="world-filter" data-world-filter="easy" aria-pressed="false">Dễ</button>
+              <button type="button" class="world-filter" data-world-filter="medium" aria-pressed="false">Trung bình</button>
+              <button type="button" class="world-filter" data-world-filter="hard" aria-pressed="false">Khó</button>
+              <button type="button" class="world-filter" data-world-filter="boss" aria-pressed="false">Có trùm</button>
+            </div>
+            <p id="world-filter-status" class="world-filter-status" aria-live="polite" aria-atomic="true">Đang hiển thị tất cả 5 thế giới.</p>
+          </div>
+          <div id="home-world-grid" class="home-world-grid"></div>
+          <p id="world-empty-state" class="world-empty-state" hidden>Chưa có thế giới phù hợp với bộ lọc này.</p>
+        </section>
+
+        <section id="cach-choi" class="home-section home-reveal" tabindex="-1" aria-labelledby="features-heading">
+          <div class="home-section-heading">
+            <div>
+              <p class="home-eyebrow">CÁCH CHƠI</p>
+              <h2 id="features-heading">Cách chơi</h2>
+            </div>
+            <p>Học nhanh trong 30 giây.</p>
+          </div>
+          <div class="home-guide-motion-row">
+            <p>Minh họa động</p>
+            <button type="button" class="home-guide-motion-toggle" aria-pressed="true" aria-controls="home-guide-steps">Hoạt ảnh minh họa</button>
+          </div>
+          <ol id="home-guide-steps" class="home-guide-grid"></ol>
+          <div class="home-guide-extras">
+            <aside class="home-guide-tips" aria-labelledby="guide-tips-heading">
+              <h3 id="guide-tips-heading">3 mẹo nhanh</h3>
+              <ul>
+                <li>Giữ Space lâu hơn để Pip bật nhảy cao hơn.</li>
+                <li>Nhìn trước địa hình và canh nhịp trước khi qua hố, gai.</li>
+                <li>Hoa lửa cho phép bắn bằng X; né đòn rồi phản công trùm.</li>
+              </ul>
+            </aside>
+            <aside class="home-score-rule" aria-labelledby="score-rule-heading">
+              <h3 id="score-rule-heading">Cách tính điểm</h3>
+              <p>Xu +100; phá gạch +50; hạ kẻ địch thường +200 (Rùa Gai: dẫm +100, đá mai +150); vật phẩm +500 đến +1.000; trùm +2.500.</p>
+              <p>Qua màn cộng thêm 1.000 điểm và 10 điểm cho mỗi giây còn lại.</p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="home-section home-reveal" aria-labelledby="items-heading">
+          <div class="home-section-heading">
+            <div>
+              <p class="home-eyebrow">VẬT PHẨM</p>
+              <h2 id="items-heading">Vật phẩm trong game</h2>
+            </div>
+            <p>Mỗi vật phẩm mang đến một lợi thế khác nhau trên đường phiêu lưu.</p>
+          </div>
+          <div id="home-items-grid" class="home-items-grid"></div>
+        </section>
+
+        <section class="home-section home-reveal" aria-labelledby="characters-heading">
+          <div class="home-section-heading">
+            <div>
+              <h2 id="characters-heading">Pip và những đối thủ</h2>
+            </div>
+            <p>Những nhân vật dưới đây dùng sprite được vẽ từ chính trò chơi.</p>
+          </div>
+          <div id="home-characters-grid" class="home-characters-grid"></div>
+        </section>
+
+        <section id="gameplay-preview" class="home-section home-reveal" aria-labelledby="gameplay-heading">
+          <div class="home-section-heading">
+            <div>
+              <p class="home-eyebrow">NHÌN TRƯỚC CUỘC PHIÊU LƯU</p>
+              <h2 id="gameplay-heading">Xem gameplay</h2>
+            </div>
+            <p>Xem Pip tự vượt qua từng thế giới. Video tắt tiếng và chỉ phát khi bạn cuộn đến đây.</p>
+          </div>
+          <div class="gameplay-carousel">
+            <button type="button" class="gallery-arrow" data-gallery-prev aria-label="Xem video màn chơi trước">←</button>
+            <figure class="gameplay-frame">
+              <video id="gameplay-video" class="gameplay-video" width="1280" height="720" muted loop playsinline loading="lazy" preload="metadata" aria-hidden="true" hidden></video>
+              <img id="gameplay-poster" class="gameplay-poster" src="./media/gameplay/world1.webp" width="1280" height="720" alt="Pip đang khám phá Đồng cỏ xanh" loading="lazy" />
+              <figcaption id="gameplay-caption" class="gameplay-caption"></figcaption>
+            </figure>
+            <button type="button" class="gallery-arrow" data-gallery-next aria-label="Xem video màn chơi tiếp theo">→</button>
+          </div>
+          <div class="gallery-controls">
+            <p id="gallery-status" class="gallery-status" aria-live="polite" aria-atomic="true"></p>
+            <div id="gallery-pagination" class="gallery-pagination" role="group" aria-label="Chọn video màn chơi"></div>
+            <button type="button" id="gameplay-toggle-pause" class="pixel-btn pixel-btn-secondary">Tạm dừng video</button>
+          </div>
+        </section>
+
+        <section id="leaderboard" class="home-section home-reveal" aria-labelledby="records-heading">
+          <div class="home-section-heading">
+            <div>
+              <p class="home-eyebrow">THÀNH TÍCH CỘNG ĐỒNG</p>
+              <h2 id="records-heading">Bảng xếp hạng</h2>
+            </div>
+            <div class="leaderboard-account">
+              <span id="account-name">Đang chơi khách</span>
+              <button id="account-open" class="pixel-btn pixel-btn-secondary" type="button">Đăng nhập / đăng ký</button>
+              <button id="account-logout" class="pixel-btn pixel-btn-secondary" type="button" hidden>Đăng xuất</button>
+            </div>
+          </div>
+          <p id="leaderboard-demo" class="leaderboard-notice" role="status">Chế độ thử: cấu hình Supabase để xem và gửi điểm thật.</p>
+          <div class="home-record-stats" aria-label="Thống kê trò chơi">
+            <div class="home-record-stat"><span>ĐIỂM CAO</span><strong id="home-record-score">000000</strong></div>
+            <div class="home-record-stat"><span>TỔNG XU</span><strong id="home-record-coins">0</strong></div>
+            <div class="home-record-stat"><span>THẾ GIỚI ĐÃ MỞ</span><strong id="home-record-worlds">1/5</strong></div>
+          </div>
+          <div class="leaderboard-controls">
+            <div class="leaderboard-tabs" role="group" aria-label="Khoảng thời gian bảng xếp hạng">
+              <button type="button" class="world-filter is-active" data-leaderboard-period="all" aria-pressed="true">Mọi thời đại</button>
+              <button type="button" class="world-filter" data-leaderboard-period="week" aria-pressed="false">Tuần này</button>
+            </div>
+            <label for="leaderboard-world">Thế giới</label>
+            <select id="leaderboard-world" name="world">
+              <option value="all">Tất cả thế giới</option>
+              <option value="1">Đồng cỏ xanh</option>
+              <option value="2">Rừng nấm</option>
+              <option value="3">Hang động tinh thể</option>
+              <option value="4">Lâu đài dung nham</option>
+              <option value="5">Pháo đài cuối cùng</option>
+            </select>
+          </div>
+          <div class="home-record-table-wrap">
+            <table class="home-record-table">
+              <caption id="leaderboard-caption">Top 10 thành tích mọi thời đại</caption>
+              <thead>
+                <tr><th scope="col">Hạng</th><th scope="col">Người chơi</th><th scope="col">Điểm</th><th scope="col">Thế giới</th><th scope="col">Thời gian</th></tr>
+              </thead>
+              <tbody id="home-records-body"></tbody>
+            </table>
+          </div>
+          <p id="leaderboard-own-rank" class="leaderboard-own-rank" hidden></p>
+          <p id="home-stats-announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+        </section>
+
+        <section class="home-cta home-reveal" aria-labelledby="cta-heading">
+          <div>
+            <p class="home-eyebrow">MÀN CHƠI ĐANG CHỜ</p>
+            <h2 id="cta-heading">Sẵn sàng cùng Pip lên đường?</h2>
+            <p>Chọn thế giới đã mở khóa và bắt đầu cuộc phiêu lưu của bạn.</p>
+          </div>
+          <button type="button" class="pixel-btn pixel-btn-primary home-cta-button" data-start="true">CHƠI NGAY</button>
+        </section>
+
+        <section id="gioi-thieu" class="home-info-grid home-reveal" tabindex="-1" aria-label="Thông tin trò chơi và hồ sơ">
+          <article class="home-info-card home-game-info">
+            <p class="home-eyebrow">VỀ TRÒ CHƠI</p>
+            <h2>Nhảy vào cuộc phiêu lưu!</h2>
+            <p>
+              Super Pip: Pixel Kingdom là game đi cảnh 2D phong cách pixel cổ điển.
+              Thu thập xu, tìm vật phẩm tăng sức mạnh và vượt qua năm thế giới để đối đầu
+              với những tên trùm cuối.
+            </p>
+            <div class="home-game-facts">
+              <span><strong>05</strong> thế giới</span>
+              <span><strong>2D</strong> đi cảnh</span>
+              <span><strong>PC + Mobile</strong></span>
+            </div>
+          </article>
+
+          <article id="ho-so" class="home-info-card home-profile-card" tabindex="-1">
+            <div class="home-profile-avatar" aria-hidden="true">TP</div>
+            <div class="home-profile-copy">
+              <p class="home-eyebrow">NGƯỜI PHÁT TRIỂN</p>
+              <h2>Trần Thanh Phát</h2>
+              <p class="home-profile-bio">Sinh viên năm 3 Trường Đại học Văn Hiến. Đây là bài cuối kỳ môn Lập trình Web.</p>
+            </div>
+            <dl class="home-profile-details">
+              <div><dt>MSSV</dt><dd>241A010063</dd></div>
+              <div><dt>Sở thích</dt><dd>Chơi game · Nghe nhạc · Lập trình</dd></div>
+              <div><dt>Email</dt><dd><a href="mailto:phatt6873@gmail.com">phatt6873@gmail.com</a></dd></div>
+              <div><dt>Điện thoại</dt><dd><a href="tel:+84789541903">0789541903</a></dd></div>
+              <div>
+                <dt>Facebook</dt>
+                <dd><a href="https://www.facebook.com/tran.phat.155573" target="_blank" rel="noopener noreferrer">Trang cá nhân ↗</a></dd>
+              </div>
+            </dl>
+          </article>
+        </section>
+
+        <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-dialog-title" closedby="any">
+          <div class="account-panel">
+            <div class="panel-header">
+              <h2 id="account-dialog-title" class="panel-title">TÀI KHOẢN PIXEL</h2>
+              <button type="button" id="account-close" class="pixel-close-btn" aria-label="Đóng hộp thoại tài khoản">×</button>
+            </div>
+            <div class="account-mode-tabs" role="group" aria-label="Chọn thao tác tài khoản">
+              <button type="button" class="world-filter is-active" data-account-mode="signin" aria-pressed="true">Đăng nhập</button>
+              <button type="button" class="world-filter" data-account-mode="signup" aria-pressed="false">Đăng ký</button>
+            </div>
+            <form id="account-form" aria-labelledby="account-dialog-title">
+              <div id="account-name-field" class="account-field" hidden>
+                <label for="account-display-name">Tên hiển thị (3–16 ký tự)</label>
+                <input id="account-display-name" name="display_name" type="text" minlength="3" maxlength="16" autocomplete="name" aria-describedby="account-name-help" />
+                <p id="account-name-help">Tên không trùng người chơi khác; không dùng từ ngữ bị cấm.</p>
+              </div>
+              <div class="account-field">
+                <label for="account-email">Email</label>
+                <input id="account-email" name="email" type="email" autocomplete="username" required />
+              </div>
+              <div class="account-field">
+                <label for="account-password">Mật khẩu</label>
+                <input id="account-password" name="password" type="password" minlength="8" autocomplete="current-password" required />
+              </div>
+              <p id="account-message" class="account-message" role="status" aria-live="polite"></p>
+              <div class="panel-actions panel-actions-split">
+                <button type="button" id="account-guest" class="pixel-btn pixel-btn-secondary">Tiếp tục chơi khách</button>
+                <button type="submit" id="account-submit" class="pixel-btn pixel-btn-primary">Đăng nhập</button>
+              </div>
+            </form>
+          </div>
+        </dialog>
+
+        <footer class="home-footer home-reveal">
+          <p>SUPER PIP: PIXEL KINGDOM <span>·</span> Sẵn sàng cho màn tiếp theo?</p>
+          <a href="#home-top">Lên đầu trang ↑</a>
+        </footer>
+        </div>
       </section>
 
       <!-- Level Select Modal -->
@@ -190,41 +442,6 @@
             <button type="button" class="pixel-close-btn" data-close-modal="modal-levels" aria-label="Close level select">X</button>
           </div>
           <div id="level-grid" class="level-grid"></div>
-        </div>
-      </section>
-
-      <!-- How To Play Modal -->
-      <section id="modal-howto" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="howto-title">
-        <div class="pixel-panel pixel-panel-wide">
-          <div class="panel-header">
-            <h2 id="howto-title" class="panel-title">HOW TO PLAY</h2>
-            <button type="button" class="pixel-close-btn" data-close-modal="modal-howto" aria-label="Close how to play">X</button>
-          </div>
-          <div class="howto-columns">
-            <div class="howto-block">
-              <h3 class="howto-subtitle">CONTROLS</h3>
-              <ul class="howto-list">
-                <li><strong>Move:</strong> A / D or Left / Right Arrow</li>
-                <li><strong>Jump:</strong> Space, W, or Up Arrow (hold for higher jump)</li>
-                <li><strong>Run Fast:</strong> Hold Shift while moving</li>
-                <li><strong>Shoot Fireball:</strong> X (when Fire Flower active)</li>
-                <li><strong>Pause / Restart:</strong> Esc to Pause · R to Retry</li>
-              </ul>
-            </div>
-            <div class="howto-block">
-              <h3 class="howto-subtitle">POWER-UPS &amp; ENEMIES</h3>
-              <ul class="howto-list">
-                <li><strong>Super Mushroom:</strong> Grow bigger and survive 1 extra hit</li>
-                <li><strong>Speed Mushroom:</strong> Boost movement speed for 8 seconds</li>
-                <li><strong>Fire Flower:</strong> Press X to launch bouncing fireballs</li>
-                <li><strong>Starman:</strong> Rainbow invincibility — smash all enemies</li>
-                <li><strong>Combat:</strong> Jump on enemy heads to stomp; dodge Boss attacks</li>
-              </ul>
-            </div>
-          </div>
-          <div class="panel-actions">
-            <button type="button" class="pixel-btn pixel-btn-primary" data-close-modal="modal-howto">GOT IT</button>
-          </div>
         </div>
       </section>
 
