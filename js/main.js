@@ -6,6 +6,7 @@ import { AudioEngine } from './audio.js';
 import { InputManager } from './input.js';
 import { UIManager } from './ui.js';
 import { Game } from './game.js';
+import { initHomepage } from './homepage.js';
 
 function bootstrap() {
   const canvas = document.getElementById('game-canvas');
@@ -23,9 +24,11 @@ function bootstrap() {
   input.bindTouchButton(document.getElementById('touch-fire'), 'fire');
 
   let game = null;
+  let homepage = null;
 
   const ui = new UIManager({
     onPlay: (worldId) => game?.startGame(worldId),
+    onHomepageRefresh: (saveData) => homepage?.refresh(saveData),
     onNextLevel: () => game?.nextLevel(),
     onRestartLevel: () => game?.restartCurrentLevel(),
     onMainMenu: () => game?.returnToMainMenu(),
@@ -40,6 +43,10 @@ function bootstrap() {
   });
 
   game = new Game({ canvas, input, audio, ui });
+  homepage = initHomepage({
+    onPlay: (worldId) => game?.startGame(worldId),
+    sprites: game.sprites,
+  });
 
   // Unlock Web Audio & start menu music on first user gesture
   const unlockOnce = () => {

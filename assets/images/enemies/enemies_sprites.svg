@@ -1,17 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="160" height="48" viewBox="0 0 160 48" shape-rendering="crispEdges">
-  <rect width="160" height="48" fill="#231914"/>
-  <!-- Goomba -->
-  <rect x="10" y="14" width="20" height="14" fill="#9c4221"/>
-  <rect x="14" y="28" width="12" height="10" fill="#f3d9b1"/>
-  <!-- Koopa -->
-  <rect x="48" y="8" width="12" height="10" fill="#ffe066"/>
-  <rect x="46" y="18" width="20" height="16" fill="#2f9e44"/>
-  <!-- Flyer -->
-  <rect x="84" y="16" width="20" height="14" fill="#9c36b5"/>
-  <rect x="78" y="12" width="8" height="8" fill="#ffffff"/>
-  <rect x="102" y="12" width="8" height="8" fill="#ffffff"/>
-  <!-- Guard & Boss -->
-  <rect x="122" y="10" width="24" height="28" fill="#c92a2a"/>
-  <rect x="126" y="14" width="6" height="6" fill="#ffd43b"/>
-  <rect x="136" y="14" width="6" height="6" fill="#ffd43b"/>
+  <g>
+    <path fill="#102f3d" d="M12 12h5V6h5v5h5V8h5v5h6v15h-4v7H16v-5h-4z"/>
+    <path fill="#317e88" d="M15 14h21v12H15z"/>
+    <path fill="#a5e8dc" d="M18 15h8v3h-8z"/>
+    <path fill="#fff4d6" d="M18 21h4v4h-4zM30 21h4v4h-4z"/>
+    <path fill="#202a33" d="M19 22h2v3h-2zM31 22h2v3h-2z"/>
+    <path fill="#443d58" d="M16 31h7v5h-8zM29 31h7v5h-7z"/>
+    <path fill="#f2ca72" d="M17 7h3v5h-3zM27 9h3v4h-3z"/>
+  </g>
+  <g>
+    <path fill="#102f3d" d="M58 14h6v-5h4v5h18v5h5v12h-8v6H63v-5h-8V20h3z"/>
+    <path fill="#54486c" d="M64 17h18v13H64z"/>
+    <path fill="#f2ca72" d="M65 15h3v-4h3v4h5v-4h3v4h4v3H65z"/>
+    <path fill="#388e96" d="M57 19h8v10h-8zM80 21h10v8H80z"/>
+    <path fill="#a5e8dc" d="M59 20h3v7h-3zM82 22h5v3h-5z"/>
+    <path fill="#fff4d6" d="M58 21h3v3h-3z"/>
+    <path fill="#202a33" d="M59 22h1v2h-1z"/>
+    <path fill="#744a58" d="M64 33h8v4h-8zM80 33h8v4h-8z"/>
+  </g>
+  <g>
+    <path fill="#102f3d" d="M111 17h21v16h-21zM108 22h4v8h-4zM131 22h4v8h-4z"/>
+    <path fill="#9142a8" d="M114 20h15v11h-15z"/>
+    <path fill="#e1b5f2" d="M115 21h5v3h-5zM124 27h4v3h-4z"/>
+    <path fill="#fff4d6" d="M117 25h3v4h-3zM125 25h3v4h-3z"/>
+  </g>
+  <g>
+    <path fill="#102f3d" d="M140 14h16v24h-16z"/>
+    <path fill="#9c4a34" d="M143 17h10v18h-10z"/>
+    <path fill="#f2ca72" d="M142 20h3v4h-3zM151 20h3v4h-3z"/>
+  </g>
 </svg>

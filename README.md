@@ -1,6 +1,6 @@
 # Super Pip: Pixel Kingdom (Web Game 2D)
 
-Một trò chơi platformer 2D phong cách Mario cổ điển kết hợp pixel art hiện đại, xây dựng hoàn toàn bằng **HTML5, CSS3, JavaScript thuần (ES6+), Canvas 2D API** và **Web Audio API** (không sử dụng React, Vue, Angular hay backend).
+Một trò chơi platformer 2D pixel-art nguyên bản, xây dựng bằng **HTML5, CSS3, JavaScript thuần (ES6+), Canvas 2D API** và **Web Audio API**. Bảng xếp hạng cộng đồng có thể bật bằng Supabase; game vẫn chạy ở chế độ khách khi chưa cấu hình.
 
 ## Tính năng nổi bật
 
@@ -92,3 +92,33 @@ mario-web-game/
 │   └── fonts/
 └── README.md
 ```
+
+## Kiểm thử và tạo video gameplay
+
+```bash
+npm run build
+npm run lint
+npm test
+npm run test:e2e
+```
+
+Playwright chạy trang ở ba kích thước desktop, tablet và mobile. Để quay video khi thay đổi game, mở máy chủ phát triển trong một terminal rồi chạy recorder ở terminal khác:
+
+```bash
+npm run dev
+npm run record:gameplay
+```
+
+Recorder điều khiển game thật, tạo poster trong `public/media/gameplay/` và nén từng clip WebM dưới 1,5 MB. Đây là bước chạy cục bộ; Netlify chỉ phục vụ các file tĩnh đã tạo.
+
+## Bật bảng xếp hạng Supabase
+
+Trang vẫn hoạt động ở **Chế độ thử** khi chưa cấu hình. Các tên và điểm trên bảng thử chỉ là dữ liệu minh họa, không phải điểm người chơi thật.
+
+1. Tạo project miễn phí tại Supabase.
+2. Mở **SQL Editor**, dán và chạy toàn bộ `supabase/schema.sql`.
+3. Trong **Authentication → Providers**, bật Email. Trong **Authentication → URL Configuration**, đặt Site URL và thêm URL production/preview của Netlify vào Redirect URLs.
+4. Sao chép `config.example.js` thành `config.js`. Điền Project URL và `anon`/publishable public key từ Project Settings → API Keys. Chỉ khóa public được phép xuất hiện trong trình duyệt; tuyệt đối không dùng `service_role`.
+5. Commit/deploy bản build có `config.js` đã cấu hình lên Netlify. Khi để URL/key trống, ứng dụng không gọi Supabase và tiếp tục ở Chế độ thử.
+
+Email đăng ký tạo profile cùng tên hiển thị 3–16 ký tự; tên được kiểm tra trùng không phân biệt hoa thường. RLS cho phép đọc hồ sơ/điểm công khai, nhưng chỉ tài khoản tương ứng mới gửi điểm; không có quyền cập nhật hoặc xóa điểm qua client. SQL có giới hạn giá trị và nhịp gửi cơ bản. Điểm vẫn do trình duyệt gửi nên có thể bị gian lận; muốn xác thực chặt phải tính/kiểm tra điểm ở máy chủ.

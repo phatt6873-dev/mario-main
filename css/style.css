@@ -1,6 +1,8 @@
 :root {
-  --font-pixel: 'Press Start 2P', 'Silkscreen', ui-monospace, monospace;
-  --font-ui: 'Silkscreen', 'Press Start 2P', ui-monospace, monospace;
+  --font-pixel: 'Pixelify Sans', 'Silkscreen', ui-monospace, monospace;
+  --font-ui: 'Be Vietnam Pro', 'Segoe UI', Tahoma, Arial, sans-serif;
+  --font-vietnamese: 'Be Vietnam Pro', 'Segoe UI', Tahoma, Arial, sans-serif;
+  --font-display: 'Be Vietnam Pro', 'Segoe UI', Tahoma, Arial, sans-serif;
 
   --ink-dark: #1b1106;
   --cream: #fff9db;
@@ -32,7 +34,7 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: #120c09;
+  background-color: #74c0fc;
   color: var(--cream);
   font-family: var(--font-ui);
   -webkit-tap-highlight-color: transparent;
@@ -55,7 +57,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #120c09;
+  background: #74c0fc;
   overflow: hidden;
 }
 
@@ -157,8 +159,8 @@ body {
 
 .pixel-btn-primary {
   background: var(--orange);
-  color: var(--cream);
-  text-shadow: 2px 2px 0 var(--ink-dark);
+  color: var(--ink-dark);
+  text-shadow: none;
 }
 
 .pixel-btn-secondary {

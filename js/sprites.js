@@ -39,15 +39,15 @@ function bakeMatrix(rows, palette, scale = 2, trimTransparentBottom = false) {
 
 // --- PLAYER PIXEL MATRICES (14x16 base -> 28x32 small, 14x22 big -> 28x44 big) ---
 const PLAYER_SMALL_IDLE = [
-  '....RRRRRR....',
-  '...RRRRRRRR...',
+  '....RRRROO....',
+  '...RRYYYYRR...',
   '...HHHSSKSS...',
   '..HSHSSSKSSS..',
   '..HSHHSSSKSS..',
-  '..HHSSSSKKKK..',
+  '..HHSSSSSSK...',
   '....SSSSSSS...',
-  '...RRBRRBRR...',
-  '..RRRBRRBRRR..',
+  '...RRYYYYRR...',
+  '..RRRBBBBRRR..',
   '..WRRBBBBBRRW.',
   '..WWBBBBBBBWW.',
   '....BB..BB....',
@@ -58,14 +58,14 @@ const PLAYER_SMALL_IDLE = [
 ];
 
 const PLAYER_SMALL_WALK1 = [
-  '....RRRRRR....',
-  '...RRRRRRRR...',
+  '....RRRROO....',
+  '...RRYYYYRR...',
   '...HHHSSKSS...',
   '..HSHSSSKSSS..',
   '..HSHHSSSKSS..',
-  '..HHSSSSKKKK..',
+  '..HHSSSSSSK...',
   '....SSSSSSS...',
-  '...RRBRRBRR...',
+  '...RRYYYYRR...',
   '..WRRBBBBBRR..',
   '..WWBBBBBBBW..',
   '....BBBBBBB...',
@@ -77,14 +77,14 @@ const PLAYER_SMALL_WALK1 = [
 ];
 
 const PLAYER_SMALL_WALK2 = [
-  '....RRRRRR....',
-  '...RRRRRRRR...',
+  '....RRRROO....',
+  '...RRYYYYRR...',
   '...HHHSSKSS...',
   '..HSHSSSKSSS..',
   '..HSHHSSSKSS..',
-  '..HHSSSSKKKK..',
+  '..HHSSSSSSK...',
   '....SSSSSSS...',
-  '...RRBRRBRR...',
+  '...RRYYYYRR...',
   '..RRRBBBBBRRW.',
   '...WBBBBBBWW..',
   '....BBBBBB....',
@@ -97,12 +97,12 @@ const PLAYER_SMALL_WALK2 = [
 
 const PLAYER_SMALL_JUMP = [
   '..........WW..',
-  '....RRRRRRWW..',
+  '....RRRROOWW..',
   '...RRRRRRRRR..',
   '...HHHSSKSS...',
   '..HSHSSSKSSS..',
   '..HSHHSSSKSS..',
-  '..HHSSSSKKKK..',
+  '..HHSSSSSSK...',
   '....SSSSSSS...',
   '..WRRBRRBRR...',
   '..WWBBBBBBBR..',
@@ -115,11 +115,11 @@ const PLAYER_SMALL_JUMP = [
 ];
 
 const PLAYER_SMALL_HURT = [
-  '....RRRRRR....',
-  '...RRRRRRRR...',
+  '....RRRROO....',
+  '...RRYYYYRR...',
   '...HHHSSKSS...',
   '..HSHSSSKSSS..',
-  '..HHSSSSKKKK..',
+  '..HHSSSSSSK...',
   '....SSSSSSS...',
   '..WRRBRRBRRW..',
   '..WWBBBBBBWW..',
@@ -135,14 +135,14 @@ const PLAYER_SMALL_HURT = [
 
 const PLAYER_SMALL_VICTORY = [
   '..WW......WW..',
-  '..WW.RRRR.WW..',
-  '...RRRRRRRR...',
+  '..WW.RROO.WW..',
+  '...RRYYYYRR...',
   '...HHHSSKSS...',
   '..HSHSSSKSSS..',
   '..HSHHSSSKSS..',
-  '..HHSSSSKKKK..',
+  '..HHSSSSSSK...',
   '....SSSSSSS...',
-  '...RRBRRBRR...',
+  '...RRYYYYRR...',
   '...BBBBBBBB...',
   '....BBBBBB....',
   '....BB..BB....',
@@ -153,16 +153,16 @@ const PLAYER_SMALL_VICTORY = [
 ];
 
 const PLAYER_BIG_IDLE = [
-  '....RRRRRR....',
+  '....RRRROO....',
   '...RRRRRRRRR..',
   '...RRRROORRR..',
   '...HHHSSKSS...',
   '..HSHSSSKSSS..',
   '..HSHHSSSKSS..',
-  '..HHSSSSKKKK..',
+  '..HHSSSSSSK...',
   '....SSSSSSS...',
-  '...RRRRRRRR...',
-  '..RRRBRRBRRR..',
+  '...RRYYYYRR...',
+  '..RRRBBBBRRR..',
   '..RRRBBBBBRRR.',
   '..WWBBBBBBBWW.',
   '..WWBYBBBYBWW.',
@@ -176,15 +176,15 @@ const PLAYER_BIG_IDLE = [
 ];
 
 const PLAYER_BIG_WALK1 = [
-  '....RRRRRR....',
+  '....RRRROO....',
   '...RRRRRRRRR..',
   '...RRRROORRR..',
   '...HHHSSKSS...',
   '..HSHSSSKSSS..',
   '..HSHHSSSKSS..',
-  '..HHSSSSKKKK..',
+  '..HHSSSSSSK...',
   '....SSSSSSS...',
-  '...RRRRRRRR...',
+  '...RRYYYYRR...',
   '..WRRBRRBRRR..',
   '..WWBBBBBBBWW.',
   '....BYBBBYB...',
@@ -199,15 +199,15 @@ const PLAYER_BIG_WALK1 = [
 ];
 
 const PLAYER_BIG_WALK2 = [
-  '....RRRRRR....',
+  '....RRRROO....',
   '...RRRRRRRRR..',
   '...RRRROORRR..',
   '...HHHSSKSS...',
   '..HSHSSSKSSS..',
   '..HSHHSSSKSS..',
-  '..HHSSSSKKKK..',
+  '..HHSSSSSSK...',
   '....SSSSSSS...',
-  '...RRRRRRRR...',
+  '...RRYYYYRR...',
   '..RRRBRRBRRWW.',
   '...WBBBBBBWW..',
   '....BYBBBYB...',
@@ -223,12 +223,12 @@ const PLAYER_BIG_WALK2 = [
 
 const PLAYER_BIG_JUMP = [
   '..........WW..',
-  '....RRRRRRWW..',
+  '....RRRROOWW..',
   '...RRRRRRRRR..',
   '...HHHSSKSS...',
   '..HSHSSSKSSS..',
   '..HSHHSSSKSS..',
-  '..HHSSSSKKKK..',
+  '..HHSSSSSSK...',
   '....SSSSSSS...',
   '..WRRBRRBRR...',
   '..WWBBBBBBBR..',
@@ -246,15 +246,15 @@ const PLAYER_BIG_JUMP = [
 
 const PLAYER_PALETTES = {
   normal: {
-    R: '#e03131',
-    O: '#a51d1d',
-    B: '#1c7ed6',
-    Y: '#ffd43b',
-    S: '#ffc9a3',
-    H: '#5c3317',
-    K: '#1b1106',
-    W: '#ffffff',
-    N: '#6b3e26',
+    R: '#287f78',
+    O: '#15534e',
+    B: '#b86443',
+    Y: '#ffd166',
+    S: '#f5c99d',
+    H: '#9c4a34',
+    K: '#202a33',
+    W: '#fff0c2',
+    N: '#3e3a58',
   },
   fire: {
     R: '#fff9db',
@@ -292,8 +292,8 @@ const PLAYER_PALETTES = {
 };
 
 // --- ENEMY PIXEL MATRICES ---
-const GOOMBA_WALK1 = [
-  '.....KKKKKK.....',
+const MUSHROOM_WALK1 = [
+  '....T.KKKK.T....',
   '...KKMMMMMMKK...',
   '..KMMMMMMMMMMK..',
   '.KMMWWMMMMWWMMK.',
@@ -311,8 +311,8 @@ const GOOMBA_WALK1 = [
   '................',
 ];
 
-const GOOMBA_WALK2 = [
-  '.....KKKKKK.....',
+const MUSHROOM_WALK2 = [
+  '....T.KKKK.T....',
   '...KKMMMMMMKK...',
   '..KMMMMMMMMMMK..',
   '.KMMWWMMMMWWMMK.',
@@ -330,7 +330,7 @@ const GOOMBA_WALK2 = [
   '................',
 ];
 
-const GOOMBA_SQUASH = [
+const MUSHROOM_SQUASH = [
   '................',
   '................',
   '................',
@@ -349,8 +349,8 @@ const GOOMBA_SQUASH = [
   '................',
 ];
 
-const KOOPA_WALK1 = [
-  '....KKKK........',
+const THORN_TURTLE_WALK1 = [
+  '...T.KKKK.......',
   '...KGGGGK.......',
   '..KGGWWGGK......',
   '..KGGWKGGK......',
@@ -361,15 +361,15 @@ const KOOPA_WALK1 = [
   '..KSSSKGGLGGLGGK',
   '...KKKGGGGGGGGGK',
   '...KGGGGGGGGGGK.',
-  '...KYYYYYYYYYYK.',
+  '...KYTYTYYYYTYK.',
   '....KYYK...KYYK.',
   '...KNNK....KNNK.',
   '..KKKK.....KKKK.',
   '................',
 ];
 
-const KOOPA_WALK2 = [
-  '....KKKK........',
+const THORN_TURTLE_WALK2 = [
+  '...T.KKKK.......',
   '...KGGGGK.......',
   '..KGGWWGGK......',
   '..KGGWKGGK......',
@@ -380,14 +380,14 @@ const KOOPA_WALK2 = [
   '..KSSSKGGLGGLGGK',
   '...KKKGGGGGGGGGK',
   '...KGGGGGGGGGGK.',
-  '...KYYYYYYYYYYK.',
+  '...KYTYTYYYYTYK.',
   '...KYYK...KYYK..',
   '..KNNK.....KNNK.',
   '..KKKK.....KKKK.',
   '................',
 ];
 
-const KOOPA_SHELL = [
+const THORN_TURTLE_SHELL = [
   '................',
   '................',
   '....KKKKKKKK....',
@@ -593,15 +593,15 @@ export class SpriteBank {
   }
 
   _initEnemies() {
-    const goombaPal = { K: '#1b1106', M: '#9c4221', W: '#ffffff', S: '#f3d9b1', N: '#4a2511' };
-    this.enemies.goomba_1 = bakeMatrix(GOOMBA_WALK1, goombaPal, 2);
-    this.enemies.goomba_2 = bakeMatrix(GOOMBA_WALK2, goombaPal, 2);
-    this.enemies.goomba_squash = bakeMatrix(GOOMBA_SQUASH, goombaPal, 2);
+    const mushroomPal = { K: '#102f3d', M: '#317e88', W: '#fff4d6', S: '#f2c99e', N: '#443d58', T: '#f2ca72' };
+    this.enemies.mushroom_1 = bakeMatrix(MUSHROOM_WALK1, mushroomPal, 2);
+    this.enemies.mushroom_2 = bakeMatrix(MUSHROOM_WALK2, mushroomPal, 2);
+    this.enemies.mushroom_squash = bakeMatrix(MUSHROOM_SQUASH, mushroomPal, 2);
 
-    const koopaPal = { K: '#1b1106', G: '#2f9e44', L: '#8ce99a', W: '#ffffff', S: '#ffe066', Y: '#ffd43b', N: '#c92a2a' };
-    this.enemies.koopa_1 = bakeMatrix(KOOPA_WALK1, koopaPal, 2);
-    this.enemies.koopa_2 = bakeMatrix(KOOPA_WALK2, koopaPal, 2);
-    this.enemies.koopa_shell = bakeMatrix(KOOPA_SHELL, koopaPal, 2);
+    const turtlePal = { K: '#102f3d', G: '#388e96', L: '#a5e8dc', W: '#fff4d6', S: '#f2c99e', Y: '#54486c', T: '#f2ca72', N: '#744a58' };
+    this.enemies.thorn_turtle_1 = bakeMatrix(THORN_TURTLE_WALK1, turtlePal, 2);
+    this.enemies.thorn_turtle_2 = bakeMatrix(THORN_TURTLE_WALK2, turtlePal, 2);
+    this.enemies.thorn_turtle_shell = bakeMatrix(THORN_TURTLE_SHELL, turtlePal, 2);
 
     const flyerPal = { K: '#1b1106', P: '#9c36b5', W: '#ffffff' };
     this.enemies.flyer_1 = bakeMatrix(FLYER_1, flyerPal, 2);
@@ -615,7 +615,7 @@ export class SpriteBank {
   }
 
   _initItems() {
-    const coinPal = { K: '#1b1106', Y: '#ffd43b', W: '#fff9db', O: '#e67700' };
+    const coinPal = { K: '#102f3d', Y: '#65d9c4', W: '#d9fff4', O: '#277f83' };
     this.items.coin_0 = bakeMatrix(COIN_FRAMES[0], coinPal, 2);
     this.items.coin_1 = bakeMatrix(COIN_FRAMES[1], coinPal, 2);
     this.items.coin_2 = bakeMatrix(COIN_FRAMES[2], coinPal, 2);
@@ -775,34 +775,31 @@ export class SpriteBank {
 
   _bakeQuestionTile(dim) {
     const { canvas, ctx } = createOffscreen(TILE_SIZE, TILE_SIZE);
-    ctx.fillStyle = '#1b1106';
+    ctx.fillStyle = '#102f3d';
     ctx.fillRect(0, 0, TILE_SIZE, TILE_SIZE);
-    ctx.fillStyle = dim ? '#f08c00' : '#fcc419';
+    ctx.fillStyle = dim ? '#227e91' : '#3cb9bc';
     ctx.fillRect(2, 2, 28, 28);
-    ctx.fillStyle = '#fff3bf';
+    ctx.fillStyle = '#b7fff0';
     ctx.fillRect(2, 2, 28, 3);
     ctx.fillRect(2, 2, 3, 28);
-    ctx.fillStyle = '#d9480f';
+    ctx.fillStyle = '#15534e';
     ctx.fillRect(2, 27, 28, 3);
     ctx.fillRect(27, 2, 3, 28);
-    // Corner bolts
-    ctx.fillStyle = '#1b1106';
+    ctx.fillStyle = '#102f3d';
     ctx.fillRect(5, 5, 2, 2);
     ctx.fillRect(25, 5, 2, 2);
     ctx.fillRect(5, 25, 2, 2);
     ctx.fillRect(25, 25, 2, 2);
-    // Question glyph shadow + fill
-    const drawQ = (ox, oy, col) => {
-      ctx.fillStyle = col;
-      ctx.fillRect(11 + ox, 7 + oy, 10, 3);
-      ctx.fillRect(9 + ox, 9 + oy, 3, 4);
-      ctx.fillRect(19 + ox, 9 + oy, 3, 6);
-      ctx.fillRect(14 + ox, 14 + oy, 6, 3);
-      ctx.fillRect(14 + ox, 16 + oy, 4, 4);
-      ctx.fillRect(14 + ox, 22 + oy, 4, 4);
-    };
-    drawQ(2, 2, '#9c4221');
-    drawQ(0, 0, '#fff9db');
+    ctx.fillStyle = '#15534e';
+    ctx.fillRect(14, 6, 6, 4);
+    ctx.fillRect(10, 10, 14, 4);
+    ctx.fillRect(12, 14, 10, 5);
+    ctx.fillRect(14, 19, 6, 5);
+    ctx.fillRect(16, 24, 2, 2);
+    ctx.fillStyle = '#d9fff4';
+    ctx.fillRect(15, 7, 3, 2);
+    ctx.fillRect(12, 11, 3, 2);
+    ctx.fillRect(14, 15, 2, 5);
     return canvas;
   }
 
@@ -826,29 +823,33 @@ export class SpriteBank {
 
   _bakePipeBody() {
     const { canvas, ctx } = createOffscreen(TILE_SIZE, TILE_SIZE);
-    ctx.fillStyle = '#1b1106';
+    ctx.fillStyle = '#102f3d';
     ctx.fillRect(2, 0, 28, TILE_SIZE);
-    ctx.fillStyle = '#2f9e44';
+    ctx.fillStyle = '#227e91';
     ctx.fillRect(4, 0, 24, TILE_SIZE);
-    ctx.fillStyle = '#8ce99a';
+    ctx.fillStyle = '#7be8dc';
     ctx.fillRect(7, 0, 5, TILE_SIZE);
-    ctx.fillStyle = '#2b8a3e';
-    ctx.fillRect(20, 0, 8, TILE_SIZE);
+    ctx.fillStyle = '#15534e';
+    ctx.fillRect(22, 0, 5, TILE_SIZE);
+    ctx.fillStyle = '#b7fff0';
+    ctx.fillRect(14, 3, 2, 7);
+    ctx.fillRect(14, 18, 2, 8);
     return canvas;
   }
 
   _bakePipeTop() {
     const { canvas, ctx } = createOffscreen(TILE_SIZE, TILE_SIZE);
-    ctx.fillStyle = '#1b1106';
+    ctx.fillStyle = '#102f3d';
     ctx.fillRect(0, 0, TILE_SIZE, TILE_SIZE);
-    ctx.fillStyle = '#2f9e44';
-    ctx.fillRect(2, 2, 28, 28);
-    ctx.fillStyle = '#b2f2bb';
-    ctx.fillRect(5, 2, 6, 28);
-    ctx.fillStyle = '#1b6b2b';
-    ctx.fillRect(22, 2, 8, 28);
-    ctx.fillStyle = '#1b1106';
-    ctx.fillRect(0, 14, TILE_SIZE, 2);
+    ctx.fillStyle = '#227e91';
+    ctx.fillRect(2, 6, 28, 24);
+    ctx.fillRect(5, 2, 22, 5);
+    ctx.fillStyle = '#7be8dc';
+    ctx.fillRect(7, 3, 5, 24);
+    ctx.fillStyle = '#15534e';
+    ctx.fillRect(22, 7, 6, 22);
+    ctx.fillStyle = '#102f3d';
+    ctx.fillRect(0, 28, TILE_SIZE, 4);
     return canvas;
   }
 
